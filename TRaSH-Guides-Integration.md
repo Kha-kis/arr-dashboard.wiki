@@ -138,6 +138,22 @@ Synced templates automatically update when TRaSH Guides changes:
 2. If updates are found, synced templates are flagged
 3. You can review and apply updates
 
+### Sync Strategies (v2.6.6+)
+
+When mapping templates to quality profiles, you can choose a sync strategy:
+
+| Strategy | Behavior |
+|----------|----------|
+| **Auto** | Automatically applies updates including score changes from `trash_scores`. User score overrides are preserved, and you'll be notified of any conflicts. |
+| **Notify** | Shows available updates and suggested score changes in the diff view. You review and decide what to apply. |
+| **Manual** | No automatic updates. Changes appear in diff when you manually check for updates. |
+
+#### Score Handling by Strategy
+
+- **Auto sync**: Scores from TRaSH `trash_scores` are automatically applied. If you've set a custom score override, your score is preserved and you receive a notification about the conflict.
+- **Notify sync**: Suggested score changes appear in the diff view for your review.
+- **Manual sync**: Score differences shown in diff when you check for updates.
+
 ### Sync Settings
 
 Configure in **Settings → TRaSH Guides**:
