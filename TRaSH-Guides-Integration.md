@@ -1,0 +1,275 @@
+# TRaSH Guides Integration
+
+Arr Dashboard integrates with [TRaSH Guides](https://trash-guides.info/) to help you apply recommended quality profiles and custom formats to your Sonarr and Radarr instances.
+
+## Overview
+
+TRaSH Guides provides community-curated recommendations for:
+
+- **Quality Profiles** - Optimal quality settings for different use cases
+- **Custom Formats** - Rules to prefer or avoid specific release characteristics
+- **Scores** - Recommended scoring for custom formats
+
+Arr Dashboard lets you:
+- Browse TRaSH recommendations
+- Create templates based on TRaSH profiles
+- Deploy configurations to your instances
+- Keep profiles synced with TRaSH updates
+- Rollback deployments if needed
+
+---
+
+## Getting Started
+
+### Access TRaSH Guides
+
+1. Log in to Arr Dashboard
+2. Navigate to **TRaSH Guides** in the sidebar
+3. You'll see the TRaSH Guides interface
+
+### First-Time Setup
+
+On first access, Arr Dashboard fetches the latest TRaSH data from GitHub. This may take a moment.
+
+> **Tip:** Set `GITHUB_TOKEN` environment variable for higher API rate limits (5,000/hour vs 60/hour).
+
+---
+
+## Quality Profiles
+
+### Browsing Profiles
+
+The TRaSH Guides page shows available quality profiles organized by:
+
+- **Radarr Profiles** - Movie quality profiles
+- **Sonarr Profiles** - TV show quality profiles
+
+Each profile includes:
+- Description and use case
+- Quality rankings
+- Recommended custom formats
+- Suggested scores
+
+### Creating Templates
+
+Templates let you customize TRaSH profiles before deploying:
+
+1. Browse to a quality profile
+2. Click **Create Template**
+3. Customize if needed:
+   - Adjust quality rankings
+   - Include/exclude custom formats
+   - Modify scores
+4. Save the template
+
+### Template Types
+
+| Type | Description |
+|------|-------------|
+| **Original** | Exact copy of TRaSH recommendation |
+| **Cloned** | Customized version you can modify |
+| **Synced** | Stays updated with TRaSH changes |
+
+---
+
+## Custom Formats
+
+### Understanding Custom Formats
+
+Custom formats are rules that identify specific characteristics of releases:
+
+- **Preferred** - Releases you want (e.g., proper HDR, specific audio codecs)
+- **Avoided** - Releases to deprioritize (e.g., low quality encodes, bad release groups)
+
+### Standalone Deployment (v2.6.3+)
+
+Deploy individual custom formats without a full profile:
+
+1. Navigate to **Custom Formats** tab
+2. Select custom formats to deploy
+3. Choose target instance(s)
+4. Set scores
+5. Click **Deploy**
+
+---
+
+## Deployment
+
+### Preview Before Deploy
+
+Before applying changes, Arr Dashboard shows a preview:
+
+- What will be created
+- What will be modified
+- What will be removed
+- Potential conflicts
+
+### Deploying to Instances
+
+1. Select a template
+2. Click **Deploy**
+3. Choose target instance(s)
+4. Review the preview
+5. Confirm deployment
+
+### Conflict Resolution
+
+If conflicts are detected (e.g., existing profile with same name):
+
+- **Overwrite** - Replace existing configuration
+- **Rename** - Create new profile with different name
+- **Skip** - Don't deploy to this instance
+
+### Automatic Backups
+
+Before any deployment, Arr Dashboard automatically:
+- Creates a backup of current instance configuration
+- Stores it for potential rollback
+
+---
+
+## Syncing
+
+### How Sync Works
+
+Synced templates automatically update when TRaSH Guides changes:
+
+1. Arr Dashboard checks for TRaSH updates periodically (default: 24 hours)
+2. If updates are found, synced templates are flagged
+3. You can review and apply updates
+
+### Sync Settings
+
+Configure in **Settings → TRaSH Guides**:
+
+| Setting | Description |
+|---------|-------------|
+| Update Check Interval | How often to check for updates |
+| Auto-Sync | Automatically apply non-breaking updates |
+
+### Manual Sync
+
+Force a sync check:
+1. Go to **TRaSH Guides**
+2. Click **Check for Updates**
+
+---
+
+## Rollback
+
+### When to Rollback
+
+- Deployment caused issues
+- Quality not as expected
+- Made a mistake in configuration
+
+### How to Rollback
+
+1. Go to **TRaSH Guides → Deployment History**
+2. Find the deployment to rollback
+3. Click **Rollback**
+4. Confirm the operation
+
+### Rollback Limitations
+
+- Only available for recent deployments
+- Requires the backup snapshot to exist
+- Some manual changes may not be captured
+
+---
+
+## Best Practices
+
+### Start with Originals
+
+1. Start with original TRaSH recommendations
+2. Test on one instance first
+3. Customize only after understanding the impact
+
+### Use Synced Templates
+
+Keep templates synced to benefit from TRaSH community updates and improvements.
+
+### Test Before Widespread Deployment
+
+1. Deploy to a test instance first
+2. Monitor quality of grabs
+3. Adjust scores if needed
+4. Then deploy to other instances
+
+### Backup Before Major Changes
+
+While automatic backups are created, consider:
+- Creating a full Arr Dashboard backup
+- Noting your current working configuration
+
+---
+
+## Troubleshooting
+
+### "Failed to fetch TRaSH data"
+
+**Causes:**
+- Network connectivity issues
+- GitHub rate limiting
+- TRaSH repository unavailable
+
+**Solutions:**
+1. Check network connectivity
+2. Wait for rate limit to reset (1 hour)
+3. Set `GITHUB_TOKEN` for higher limits
+
+### "Deployment failed"
+
+**Causes:**
+- Instance connection issues
+- API key invalid
+- Instance version incompatible
+
+**Solutions:**
+1. Test instance connection in Settings → Services
+2. Verify API key is correct
+3. Update your *arr instance
+
+### Custom Formats Not Applying
+
+**Causes:**
+- Score set to 0 (ignored)
+- Profile not using custom formats
+- Custom format conditions not matching
+
+**Solutions:**
+1. Check custom format scores
+2. Verify profile is configured to use custom formats
+3. Review custom format conditions in your *arr instance
+
+### Sync Not Working
+
+**Causes:**
+- Template not marked as synced
+- Network issues
+- Scheduler disabled
+
+**Solutions:**
+1. Verify template is a "synced" type
+2. Check network connectivity
+3. Check `TRASH_UPDATE_SCHEDULER_ENABLED` is not `false`
+
+---
+
+## Environment Variables
+
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `GITHUB_TOKEN` | - | GitHub token for higher API rate limits |
+| `TRASH_UPDATE_CHECK_INTERVAL_HOURS` | `24` | Update check frequency |
+| `TRASH_UPDATE_SCHEDULER_ENABLED` | `true` | Enable/disable auto-updates |
+
+---
+
+## Resources
+
+- [TRaSH Guides Website](https://trash-guides.info/)
+- [TRaSH GitHub Repository](https://github.com/TRaSH-Guides/Guides)
+- [Radarr Custom Formats](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/)
+- [Sonarr Custom Formats](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/)
