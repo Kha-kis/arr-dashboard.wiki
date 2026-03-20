@@ -147,7 +147,7 @@ See [[Authentication Guide]] for passkey setup.
 
 ## Service Configuration Note
 
-Plex, Tautulli, and Jellyseerr/Overseerr connections are configured through the web UI under **Settings → Services**, not via environment variables. Add them just like *arr instances with their URL and API key/token.
+Plex, Tautulli, and Seerr connections are configured through the web UI under **Settings → Services**, not via environment variables. Add them just like *arr instances with their URL and API key/token.
 
 ---
 

@@ -1,6 +1,6 @@
 # Arr Dashboard Documentation
 
-Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard for managing multiple **Sonarr**, **Radarr**, **Prowlarr**, **Lidarr**, **Readarr**, **Plex**, **Tautulli**, and **Jellyseerr/Overseerr** instances.
+Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard for managing multiple **Sonarr**, **Radarr**, **Prowlarr**, **Lidarr**, **Readarr**, **Plex**, **Tautulli**, and **Seerr** instances.
 
 ## Quick Links
 
@@ -16,7 +16,7 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 - [[Notifications]] - Multi-channel notification system
 - [[Queue Cleaner]] - Queue issue management
 - [[Plex and Tautulli]] - Media server analytics and now playing
-- [[Jellyseerr Overseerr Integration]] - Request management
+- [[Seerr Seerr Integration]] - Request management
 - [[Backup and Restore]] - Encrypted backup system
 
 ### Security
@@ -44,7 +44,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Library Cleanup** | Rule-based cleanup with approval workflow |
 | **Queue Cleaner** | Identify and resolve queue issues across instances |
 | **Plex/Tautulli Analytics** | Now playing, watch history, on-deck, and library stats |
-| **Jellyseerr/Overseerr** | View and manage media requests from the dashboard |
+| **Seerr** | View and manage media requests from the dashboard |
 | **Notifications** | Multi-channel alerts (Discord, Slack, Telegram, Email, Gotify, Ntfy, Pushover, Webhooks) |
 | **Multi-Auth** | Password, OIDC, or Passkey authentication |
 | **Encrypted Backups** | AES-256-GCM encrypted backup system |
@@ -62,7 +62,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Readarr** | *arr | Book management |
 | **Plex** | Media Server | Library and playback |
 | **Tautulli** | Analytics | Plex watch history and stats |
-| **Jellyseerr/Overseerr** | Requests | Media request management |
+| **Seerr** | Requests | Media request management |
 
 ## Version
 

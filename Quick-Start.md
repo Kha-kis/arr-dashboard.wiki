@@ -13,7 +13,7 @@ Get Arr Dashboard running in 5 minutes.
   - **Readarr** - Book management
   - **Plex** - Media server
   - **Tautulli** - Plex analytics (requires Plex)
-  - **Jellyseerr/Overseerr** - Media request management
+  - **Seerr** - Media request management
 - API keys from the services you want to connect
 
 ## Installation
@@ -81,8 +81,8 @@ See [[Unraid Deployment]] for detailed Unraid instructions, or search "Arr Dashb
    - Add a Plex service with your Plex server URL and token
    - Optionally add Tautulli for enriched watch history and analytics
 
-5. **Add Jellyseerr/Overseerr** (optional): Go to **Settings → Services**
-   - Add a Seerr service with your Jellyseerr or Overseerr URL and API key
+5. **Add Seerr** (optional): Go to **Settings → Services**
+   - Add a Seerr service with your Seerr URL and API key
    - Manage media requests directly from the dashboard
 
 6. **Optional: Add TMDB API key**: For the Discover page
@@ -98,7 +98,7 @@ After setup, you should see:
 - **Library**: Your movies and TV shows
 - **Search**: Global indexer search (requires Prowlarr)
 - **Discover**: Trending content (requires TMDB API key)
-- **Requests**: Media requests (requires Jellyseerr/Overseerr)
+- **Requests**: Media requests (requires Seerr)
 
 ## Next Steps
 

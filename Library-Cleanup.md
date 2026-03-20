@@ -1,6 +1,6 @@
 # Library Cleanup Guide
 
-The Library Cleanup feature provides rule-based evaluation of your Sonarr and Radarr libraries with an approval workflow, allowing you to identify and remove unwanted content based on configurable criteria across 40+ condition types including watch data from Plex/Tautulli and request data from Jellyseerr/Overseerr.
+The Library Cleanup feature provides rule-based evaluation of your Sonarr and Radarr libraries with an approval workflow, allowing you to identify and remove unwanted content based on configurable criteria across 40+ condition types including watch data from Plex/Tautulli and request data from Seerr.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Every action is logged for accountability, and the approval step ensures nothing
 
 1. At least one **Sonarr** or **Radarr** instance configured in Settings
 2. (Optional) **Plex** and/or **Tautulli** for watch-aware cleanup rules
-3. (Optional) **Jellyseerr/Overseerr** for request-aware cleanup rules
+3. (Optional) **Seerr** for request-aware cleanup rules
 
 ### Access Library Cleanup
 
@@ -131,7 +131,7 @@ Rules can be reordered by dragging or via the reorder endpoint.
 
 ### Seerr Integration Rules
 
-These rules require a Jellyseerr or Overseerr instance to be configured.
+These rules require a Seerr instance to be configured.
 
 | Rule Type | Description | Key Parameters |
 |-----------|-------------|----------------|

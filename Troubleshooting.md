@@ -386,14 +386,14 @@ docker logs arr-dashboard
 
 ---
 
-## Jellyseerr/Overseerr Issues
+## Seerr Issues
 
 ### Requests Not Showing
 
 **Symptoms:** Requests page is empty or shows connection error
 
 **Causes:**
-- Jellyseerr/Overseerr service not added
+- Seerr service not added
 - API key is incorrect
 - Service is unreachable from the container
 
@@ -412,11 +412,11 @@ docker logs arr-dashboard
 
 **Causes:**
 - API key lacks admin permissions
-- Jellyseerr/Overseerr has been restarted with different settings
+- Seerr has been restarted with different settings
 - Network timeout
 
 **Solutions:**
-1. Ensure you're using an admin-level API key from Jellyseerr/Overseerr
+1. Ensure you're using an admin-level API key from Seerr
 2. Test the connection and re-enter the API key if needed
 3. Check container logs for specific error messages
 

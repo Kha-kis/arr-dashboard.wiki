@@ -1,10 +1,10 @@
-# Jellyseerr & Overseerr Integration Guide
+# Seerr Integration Guide
 
-The Jellyseerr/Overseerr integration brings media request management directly into Arr Dashboard, allowing you to view, approve, decline, and manage requests without leaving the dashboard.
+The Seerr integration brings media request management directly into Arr Dashboard, allowing you to view, approve, decline, and manage requests without leaving the dashboard.
 
 ## Overview
 
-With a Jellyseerr or Overseerr instance connected, you get:
+With a Seerr instance connected, you get:
 
 - **Approval Queue** - Pending requests requiring your attention
 - **All Requests** - Full request list with filtering and sorting
@@ -14,7 +14,7 @@ With a Jellyseerr or Overseerr instance connected, you get:
 - **Audit History** - Complete action log of all request decisions
 - **Library Enrichment** - Request status badges on library and discover pages
 
-Both Jellyseerr and Overseerr are supported through the same integration. The dashboard auto-detects which variant you are running.
+Both Seerr are supported through the same integration. The dashboard auto-detects which variant you are running.
 
 ---
 
@@ -22,7 +22,7 @@ Both Jellyseerr and Overseerr are supported through the same integration. The da
 
 Before setting up the integration:
 
-1. A running **Jellyseerr** or **Overseerr** instance
+1. A running **Seerr** or **Seerr** instance
 2. An API key from your Seerr instance (Settings -> General -> API Key)
 3. Network connectivity between Arr Dashboard and the Seerr instance
 
@@ -37,7 +37,7 @@ Before setting up the integration:
 3. Click **Add Instance**
 4. Select **Seerr** as the service type
 5. Enter:
-   - **Name** - A friendly label (e.g., "Jellyseerr")
+   - **Name** - A friendly label (e.g., "Seerr")
    - **URL** - Your Seerr URL (e.g., `http://192.168.1.100:5055`)
    - **API Key** - Your Seerr API key
 6. Click **Test Connection** to verify
@@ -45,7 +45,7 @@ Before setting up the integration:
 
 ### Finding Your Seerr API Key
 
-1. Log in to your Jellyseerr/Overseerr instance as an admin
+1. Log in to your Seerr instance as an admin
 2. Navigate to **Settings -> General**
 3. Copy the **API Key** value
 
@@ -170,7 +170,7 @@ When a Seerr instance is connected, request status information appears throughou
 
 ### Use Multiple Instances
 
-If you run separate Jellyseerr/Overseerr instances (e.g., one for movies, one for TV), you can add both. Use the instance selector at the top of the Requests page to switch between them.
+If you run separate Seerr instances (e.g., one for movies, one for TV), you can add both. Use the instance selector at the top of the Requests page to switch between them.
 
 ### Leverage Audit History
 
