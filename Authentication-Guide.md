@@ -204,6 +204,10 @@ Use a reverse proxy (nginx, Caddy, Traefik) to handle TLS.
 - Encryption keys auto-generated on first run
 - Stored in `/config/secrets.json`
 
+### Incognito Mode
+
+- Using incognito/private browsing mode can hide stored usernames from the login UI, which may be desirable on shared machines
+
 ---
 
 ## Troubleshooting

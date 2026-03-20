@@ -50,6 +50,7 @@ DATABASE_URL="postgresql://user:password@hostname:5432/arr_dashboard?sslmode=req
 | `SESSION_COOKIE_NAME` | `arr_session` | Name of the session cookie |
 | `ENCRYPTION_KEY` | Auto-generated | 32-byte hex key for AES-256-GCM encryption |
 | `SESSION_COOKIE_SECRET` | Auto-generated | 32-byte hex key for cookie signing |
+| `PASSWORD_POLICY` | `strict` | Password policy: `strict` (uppercase, lowercase, number, special char) or `relaxed` (minimum length only) |
 
 > **Note:** `ENCRYPTION_KEY` and `SESSION_COOKIE_SECRET` are auto-generated on first run and stored in `/config/secrets.json`. You typically don't need to set these manually.
 
@@ -144,6 +145,12 @@ See [[Authentication Guide]] for passkey setup.
 
 ---
 
+## Service Configuration Note
+
+Plex, Tautulli, and Jellyseerr/Overseerr connections are configured through the web UI under **Settings → Services**, not via environment variables. Add them just like *arr instances with their URL and API key/token.
+
+---
+
 ## Complete Docker Compose Example
 
 ```yaml
@@ -158,6 +165,9 @@ services:
 
       # Session
       - SESSION_TTL_HOURS=24
+
+      # Password policy (optional - defaults to strict)
+      # - PASSWORD_POLICY=relaxed
 
       # Backup (recommended for migration)
       - BACKUP_PASSWORD=your-strong-password-here
@@ -219,5 +229,6 @@ For basic operation, no environment variables are required. The application will
 - Auto-generate encryption keys
 - Auto-generate backup password
 - Use default session settings
+- Use strict password policy
 
 Just mount the `/config` volume and you're ready to go!

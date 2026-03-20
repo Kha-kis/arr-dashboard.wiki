@@ -132,6 +132,11 @@ Use container names if on the same Docker network:
 - `http://sonarr:8989`
 - `http://radarr:7878`
 - `http://prowlarr:9696`
+- `http://lidarr:8686`
+- `http://readarr:8787`
+- `http://plex:32400`
+- `http://tautulli:8181`
+- `http://jellyseerr:5055` or `http://overseerr:5055`
 
 Or use Unraid's IP with the mapped port:
 - `http://192.168.x.x:8989`
@@ -225,7 +230,7 @@ labels:
 
 - **Use SSD** for the appdata share (SQLite performs better on SSD)
 - **PostgreSQL** for large libraries (10k+ items)
-- **Memory**: Container uses ~200-300MB RAM under typical load
+- **Memory**: Container uses ~300-500MB RAM under typical load (higher end when Plex/Tautulli caching is active)
 
 ---
 

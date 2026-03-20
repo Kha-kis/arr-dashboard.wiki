@@ -228,6 +228,200 @@ docker logs arr-dashboard
 
 ---
 
+## Plex/Tautulli Issues
+
+### Plex Not Showing Data
+
+**Symptoms:** Now Playing, On Deck, or Recently Added widgets are empty or show errors
+
+**Causes:**
+- Plex service not added or connection failed
+- Plex token is invalid or expired
+- Plex server is unreachable from the container
+- Cache has not been populated yet
+
+**Solutions:**
+1. Go to **Settings → Services** and verify your Plex instance shows "Connected"
+2. Test the connection using the test button
+3. Verify the Plex URL is reachable from within the container:
+   ```bash
+   docker exec arr-dashboard wget -qO- http://plex:32400/identity
+   ```
+4. Check that your Plex token is valid (regenerate if needed)
+5. Wait a few minutes for the initial cache to populate after adding Plex
+
+### Tautulli Watch History Missing
+
+**Symptoms:** Watch history tab is empty or shows incomplete data
+
+**Causes:**
+- Tautulli service not configured
+- Tautulli API key is incorrect
+- Tautulli is not connected to Plex
+- Cache refresh has not completed
+
+**Solutions:**
+1. Verify Tautulli is added under **Settings → Services** and connection is healthy
+2. Confirm Tautulli itself is connected to your Plex server (check Tautulli settings)
+3. Check the Tautulli API key matches what's shown in Tautulli → Settings → Web Interface
+4. Check container logs for Tautulli-related errors:
+   ```bash
+   docker logs arr-dashboard 2>&1 | grep -i tautulli
+   ```
+
+### Now Playing Not Updating
+
+**Symptoms:** Now Playing widget shows stale sessions or doesn't refresh
+
+**Causes:**
+- Plex session data is cached
+- Network latency to Plex server
+
+**Solutions:**
+1. Refresh the page manually
+2. Verify Plex is responding to session queries
+3. Check container logs for connection errors
+
+---
+
+## Notification Issues
+
+### Notifications Not Sending
+
+**Symptoms:** Events occur but no notifications are received
+
+**Causes:**
+- Notification channel not configured or disabled
+- No event subscriptions set up
+- Channel credentials are incorrect
+- External service is unreachable
+
+**Solutions:**
+1. Go to **Settings → Notifications** and verify your channel is enabled
+2. Check that you have **subscriptions** linking events to channels
+3. Use the **Test** button on the channel to verify delivery
+4. Check container logs for delivery errors:
+   ```bash
+   docker logs arr-dashboard 2>&1 | grep -i notification
+   ```
+
+### Discord/Slack Webhook Failing
+
+**Symptoms:** Test sends fail or return errors
+
+**Causes:**
+- Webhook URL is invalid or deleted
+- Webhook channel was removed in Discord/Slack
+- Rate limiting by the external service
+
+**Solutions:**
+1. Verify the webhook URL is still valid in Discord/Slack settings
+2. Create a new webhook if the old one was deleted
+3. Check for rate limit messages in logs
+
+### Email Notifications Not Arriving
+
+**Symptoms:** Test email fails or emails go to spam
+
+**Causes:**
+- SMTP settings are incorrect (host, port, credentials)
+- TLS/SSL configuration mismatch
+- Email going to spam folder
+
+**Solutions:**
+1. Verify SMTP host, port, username, and password
+2. Try port 587 with STARTTLS or port 465 with SSL
+3. Check spam/junk folder
+4. Verify the "from" address is valid for your SMTP provider
+
+---
+
+## Library Cleanup Issues
+
+### Library Cleanup Not Running
+
+**Symptoms:** Cleanup evaluation produces no results or doesn't start
+
+**Causes:**
+- No cleanup rules configured for the instance
+- Rules are too restrictive (no items match)
+- Instance connection is down
+
+**Solutions:**
+1. Go to **Library Cleanup** and verify rules are configured for your instance
+2. Try broadening rule criteria to confirm the system is working
+3. Verify the instance connection is healthy under **Settings → Services**
+4. Check container logs for cleanup-related errors
+
+### Cleanup Approvals Not Appearing
+
+**Symptoms:** Evaluation runs but nothing appears in the approval queue
+
+**Causes:**
+- No items matched the configured rules
+- Rules have conflicting criteria
+
+**Solutions:**
+1. Review your rule definitions — ensure size/quality/age thresholds are reasonable
+2. Run an evaluation and check the log for how many items were scanned vs. matched
+3. Try creating a simple rule with broad criteria to test
+
+---
+
+## Queue Cleaner Issues
+
+### Queue Cleaner Shows No Items
+
+**Symptoms:** Queue Cleaner page is empty even though downloads are stuck
+
+**Causes:**
+- No Sonarr/Radarr instances configured
+- Queue items don't have issues (only problem items are shown)
+- Instance connection is down
+
+**Solutions:**
+1. Verify *arr instances are connected under **Settings → Services**
+2. Check your *arr instance queue directly — Queue Cleaner only shows items with warnings or errors
+3. Refresh the page or check container logs for fetch errors
+
+---
+
+## Jellyseerr/Overseerr Issues
+
+### Requests Not Showing
+
+**Symptoms:** Requests page is empty or shows connection error
+
+**Causes:**
+- Jellyseerr/Overseerr service not added
+- API key is incorrect
+- Service is unreachable from the container
+
+**Solutions:**
+1. Go to **Settings → Services** and add a Seerr service if not already configured
+2. Verify the URL and API key are correct
+3. Test the connection from the container:
+   ```bash
+   docker exec arr-dashboard wget -qO- http://jellyseerr:5055/api/v1/status
+   ```
+4. Check container logs for Seerr-related errors
+
+### Request Actions Not Working
+
+**Symptoms:** Approve/deny buttons fail or show errors
+
+**Causes:**
+- API key lacks admin permissions
+- Jellyseerr/Overseerr has been restarted with different settings
+- Network timeout
+
+**Solutions:**
+1. Ensure you're using an admin-level API key from Jellyseerr/Overseerr
+2. Test the connection and re-enter the API key if needed
+3. Check container logs for specific error messages
+
+---
+
 ## Database Issues
 
 ### "Database Locked"
@@ -329,7 +523,7 @@ docker logs --tail 100 arr-dashboard
 1. Check release notes for breaking changes
 2. Pull specific working version:
    ```bash
-   docker pull khak1s/arr-dashboard:2.6.4
+   docker pull khak1s/arr-dashboard:2.9.1
    ```
 3. Restore from backup if needed
 
@@ -361,7 +555,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.6.5)
+- **Version:** (e.g., 2.9.1)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen

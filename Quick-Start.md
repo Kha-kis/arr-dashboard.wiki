@@ -5,8 +5,16 @@ Get Arr Dashboard running in 5 minutes.
 ## Prerequisites
 
 - Docker installed on your system
-- Sonarr, Radarr, and/or Prowlarr instances running
-- API keys from your *arr instances
+- One or more of the following services running (all optional):
+  - **Sonarr** - TV show management
+  - **Radarr** - Movie management
+  - **Prowlarr** - Indexer management
+  - **Lidarr** - Music management
+  - **Readarr** - Book management
+  - **Plex** - Media server
+  - **Tautulli** - Plex analytics (requires Plex)
+  - **Jellyseerr/Overseerr** - Media request management
+- API keys from the services you want to connect
 
 ## Installation
 
@@ -61,15 +69,23 @@ See [[Unraid Deployment]] for detailed Unraid instructions, or search "Arr Dashb
    - Choose **OIDC** if you use Authelia/Authentik
    - See [[Authentication Guide]] for details
 
-3. **Add your instances**: Go to **Settings → Services**
+3. **Add your *arr instances**: Go to **Settings → Services**
    - Click **Add Service**
    - Enter a friendly name
    - Enter the URL (e.g., `http://sonarr:8989` or `http://192.168.1.100:8989`)
    - Enter the API key (found in your *arr app under Settings → General)
-   - Select the service type (Sonarr, Radarr, or Prowlarr)
+   - Select the service type (Sonarr, Radarr, Prowlarr, Lidarr, or Readarr)
    - Click **Test Connection**, then **Save**
 
-4. **Optional: Add TMDB API key**: For the Discover page
+4. **Add Plex** (optional): Go to **Settings → Services**
+   - Add a Plex service with your Plex server URL and token
+   - Optionally add Tautulli for enriched watch history and analytics
+
+5. **Add Jellyseerr/Overseerr** (optional): Go to **Settings → Services**
+   - Add a Seerr service with your Jellyseerr or Overseerr URL and API key
+   - Manage media requests directly from the dashboard
+
+6. **Optional: Add TMDB API key**: For the Discover page
    - Get a free API key from [TMDB](https://www.themoviedb.org/settings/api)
    - Go to **Settings → Account → TMDB API Key**
 
@@ -82,12 +98,17 @@ After setup, you should see:
 - **Library**: Your movies and TV shows
 - **Search**: Global indexer search (requires Prowlarr)
 - **Discover**: Trending content (requires TMDB API key)
+- **Requests**: Media requests (requires Jellyseerr/Overseerr)
 
 ## Next Steps
 
 - [[Environment Variables]] - Customize your installation
-- [[TRaSH Guides Integration]] - Apply quality profiles
+- [[TRaSH Guides Integration]] - Apply quality profiles and naming schemes
 - [[Hunting Auto-Search]] - Set up automated searching
+- [[Notifications]] - Configure Discord, Slack, Telegram, Email, and other notification channels
+- [[Library Cleanup]] - Set up rule-based library cleanup with approval workflow
+- [[Queue Cleaner]] - Manage and resolve queue issues across instances
+- [[Plex and Tautulli]] - Set up media server analytics
 - [[Backup and Restore]] - Configure backups
 - [[Authentication Guide]] - Set up OIDC or Passkeys
 
@@ -114,5 +135,5 @@ docker rm arr-dashboard
 If you encounter issues:
 
 1. Check container logs: `docker logs arr-dashboard`
-2. Verify your *arr instances are accessible from the container
+2. Verify your services are accessible from the container
 3. See [[Troubleshooting]] for common issues

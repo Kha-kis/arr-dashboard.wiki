@@ -1,6 +1,6 @@
 # TRaSH Guides Integration
 
-Arr Dashboard integrates with [TRaSH Guides](https://trash-guides.info/) to help you apply recommended quality profiles and custom formats to your Sonarr and Radarr instances.
+Arr Dashboard integrates with [TRaSH Guides](https://trash-guides.info/) to help you apply recommended quality profiles and custom formats to your Sonarr, Radarr, and Lidarr instances.
 
 ## Overview
 
@@ -43,6 +43,7 @@ The TRaSH Guides page shows available quality profiles organized by:
 
 - **Radarr Profiles** - Movie quality profiles
 - **Sonarr Profiles** - TV show quality profiles
+- **Lidarr Profiles** - Music quality profiles
 
 Each profile includes:
 - Description and use case
@@ -69,6 +70,10 @@ Templates let you customize TRaSH profiles before deploying:
 | **Original** | Exact copy of TRaSH recommendation |
 | **Cloned** | Customized version you can modify |
 | **Synced** | Stays updated with TRaSH changes |
+
+### Profile Cloning (v2.9.1+)
+
+The **Clone from Instance** feature now links cloned profiles to their corresponding TRaSH Guides profiles, enabling ongoing score updates. When TRaSH updates recommended scores, your cloned profiles receive those updates automatically. Any user score overrides you've applied are preserved.
 
 ---
 
@@ -194,6 +199,19 @@ Force a sync check:
 
 ---
 
+## Naming Scheme Deployment
+
+TRaSH Guides also provides recommended naming schemes for organizing your media files and folders. Arr Dashboard can deploy these naming conventions to your instances:
+
+- **Radarr**: Movie file naming and folder naming
+- **Sonarr**: Episode, season, and series folder naming
+
+Naming scheme deployment is configured separately from quality profiles and can be managed per-instance.
+
+See [Naming Scheme Deployment](Naming-Scheme-Deployment) for full details.
+
+---
+
 ## Best Practices
 
 ### Start with Originals
@@ -289,3 +307,4 @@ While automatic backups are created, consider:
 - [TRaSH GitHub Repository](https://github.com/TRaSH-Guides/Guides)
 - [Radarr Custom Formats](https://trash-guides.info/Radarr/Radarr-collection-of-custom-formats/)
 - [Sonarr Custom Formats](https://trash-guides.info/Sonarr/sonarr-collection-of-custom-formats/)
+- [Lidarr Quality Profiles](https://trash-guides.info/Lidarr/)

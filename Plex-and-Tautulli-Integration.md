@@ -1,0 +1,383 @@
+# Plex & Tautulli Integration Guide
+
+The Plex and Tautulli integration brings media server analytics directly into Arr Dashboard, providing real-time stream monitoring, watch history, library statistics, and more.
+
+## Overview
+
+With Plex and Tautulli connected, you get:
+
+- **Now Playing** - Real-time view of active streams with transcode/direct play status and bandwidth
+- **Continue Watching / On Deck** - Resume where you left off
+- **Recently Added** - Latest media added to your Plex libraries
+- **Watch History** - Detailed viewing history enriched by Tautulli data
+- **Analytics** - User activity, device breakdown, codec distribution, quality scores, and bandwidth forecasting
+- **Library Enrichment** - Watch status overlaid on library items throughout the dashboard
+
+Plex provides the core media server data, while Tautulli enriches it with deeper watch history, user analytics, and activity tracking.
+
+---
+
+## Prerequisites
+
+Before setting up the integration:
+
+1. A running **Plex Media Server** with a valid Plex token
+2. (Optional) A running **Tautulli** instance connected to your Plex server
+3. Network connectivity between Arr Dashboard and both services
+
+Tautulli is optional but strongly recommended for full analytics capabilities.
+
+---
+
+## Configuration
+
+### Adding a Plex Instance
+
+1. Log in to Arr Dashboard
+2. Go to **Settings -> Services**
+3. Click **Add Instance**
+4. Select **Plex** as the service type
+5. Enter:
+   - **Name** - A friendly label (e.g., "Main Plex Server")
+   - **URL** - Your Plex server URL (e.g., `http://192.168.1.100:32400`)
+   - **API Key** - Your Plex authentication token
+6. Click **Test Connection** to verify
+7. Click **Save**
+
+### Adding a Tautulli Instance
+
+1. Go to **Settings -> Services**
+2. Click **Add Instance**
+3. Select **Tautulli** as the service type
+4. Enter:
+   - **Name** - A friendly label (e.g., "Tautulli")
+   - **URL** - Your Tautulli URL (e.g., `http://192.168.1.100:8181`)
+   - **API Key** - Your Tautulli API key (found in Tautulli Settings -> Web Interface -> API Key)
+5. Click **Test Connection** to verify
+6. Click **Save**
+
+### Finding Your Plex Token
+
+If you do not already have your Plex token:
+
+1. Sign in to Plex Web App
+2. Navigate to any media item and click **Get Info** (or **...** -> **Get Info**)
+3. Click **View XML** at the bottom
+4. Look for `X-Plex-Token=` in the URL bar
+
+---
+
+## Features
+
+### Now Playing Widget
+
+The Now Playing widget on the Dashboard shows all active Plex streams in real time.
+
+| Information | Description |
+|-------------|-------------|
+| **User** | Who is watching |
+| **Title** | What they are watching (movie, episode, track) |
+| **Progress** | Playback progress bar |
+| **Stream Type** | Direct Play, Direct Stream, or Transcode |
+| **Quality** | Resolution and bitrate |
+| **Bandwidth** | Current bandwidth usage |
+| **Player** | Device and platform information |
+
+The widget auto-refreshes to keep stream data current.
+
+### Continue Watching / On Deck
+
+Shows media that is partially watched or queued as "on deck" by Plex, allowing you to quickly see what users are in the middle of watching.
+
+- Displays partially-watched movies and in-progress series
+- Shows episode-level progress for TV series
+- Pulls data directly from Plex's on-deck API
+
+### Recently Added
+
+Displays the latest media added to your Plex libraries:
+
+- Movies, TV shows, and episodes recently added
+- Organized by library section
+- Includes poster artwork and metadata
+
+### Watch History
+
+The Watch History section provides a detailed log of what has been watched, when, and by whom.
+
+**Without Tautulli:**
+- Basic watch status from Plex (watched/unwatched)
+- Limited to Plex's built-in history
+
+**With Tautulli (recommended):**
+- Full play history with timestamps
+- Duration watched vs. total duration
+- User-level watch tracking
+- Play count per item
+- Platform and device information per play
+
+### Plex Statistics & Analytics
+
+The analytics suite provides deep insights into your media server usage.
+
+#### User Analytics
+- Per-user watch statistics
+- Most active users
+- Watch time trends
+
+#### Device Analytics
+- Breakdown of devices and platforms used for playback
+- Device usage frequency charts
+
+#### Transcode Analytics
+- Direct Play vs. Direct Stream vs. Transcode ratios
+- Transcode decision reasons
+- Hardware acceleration usage
+
+#### Codec Analytics
+- Video and audio codec distribution across your library
+- Codec usage in active streams
+
+#### Quality Score
+- Library quality scoring based on resolution, codec, and bitrate
+- Identify low-quality items that may benefit from upgrades
+
+#### Bandwidth Forecast
+- Historical bandwidth usage patterns
+- Forecasted bandwidth needs based on usage trends
+
+#### Collection Statistics
+- Per-collection completion stats
+- Collection size and watch progress
+
+#### Series Progress
+- Episode completion tracking per series
+- Per-user series progress
+
+### Library Enrichment
+
+When Plex is connected, watch status information is overlaid on library items throughout the dashboard:
+
+- **Library page** - Items show watched/unwatched badges
+- **Watch count** - How many times an item has been played
+- **Last watched date** - When the item was most recently viewed
+- **Watched by** - Which Plex users have watched the item
+
+This enrichment data is also available to the Library Cleanup feature for making watch-aware cleanup decisions.
+
+---
+
+## Cache Management
+
+Arr Dashboard caches Plex library metadata and Tautulli watch data to avoid excessive API calls.
+
+### Cache Types
+
+| Cache | Source | Purpose |
+|-------|--------|---------|
+| **PlexCache** | Plex | Library metadata (titles, ratings, file info) |
+| **PlexEpisodeCache** | Plex | Episode-level data for series |
+| **TautulliCache** | Tautulli | Watch history and activity data |
+
+### Cache Refresh
+
+- Caches refresh automatically on a schedule
+- **Cache Health** status is tracked via `CacheRefreshStatus`
+- You can trigger a manual cache refresh from the dashboard
+- Stale caches trigger a `CACHE_REFRESH_STALE` notification event (if notifications are configured)
+
+### Manual Refresh
+
+1. Navigate to the Plex analytics or library section
+2. Click the **Refresh** button to force a cache update
+3. Wait for the refresh to complete (large libraries may take a moment)
+
+---
+
+## Best Practices
+
+### Optimize Cache Performance
+
+- Let caches refresh on their default schedule unless you need immediate data
+- Large Plex libraries (10,000+ items) may take longer to cache initially
+- Episode-level caching adds granularity but increases cache size
+
+### Use Tautulli for Full Analytics
+
+- Plex alone provides basic watch status; Tautulli unlocks the full analytics suite
+- Ensure Tautulli is connected to the same Plex server for accurate data correlation
+- Tautulli must be running and accessible for watch history enrichment
+
+### Network Considerations
+
+- Plex and Tautulli instances should be reachable from the Arr Dashboard host
+- If running in Docker, ensure proper network configuration between containers
+- Use internal/LAN addresses rather than remote access URLs when possible
+
+---
+
+## Troubleshooting
+
+### "Cannot connect to Plex"
+
+**Causes:**
+- Incorrect Plex URL or token
+- Plex server is not running
+- Network/firewall blocking the connection
+
+**Solutions:**
+1. Verify the Plex URL is reachable from the Arr Dashboard host
+2. Confirm the Plex token is valid and has not expired
+3. Test the connection via **Settings -> Services -> Test Connection**
+4. Check firewall rules allow traffic on port 32400 (default Plex port)
+
+### "Cache is stale" / No data showing
+
+**Causes:**
+- Initial cache has not been built yet
+- Cache refresh failed
+- Plex/Tautulli connection dropped after initial setup
+
+**Solutions:**
+1. Trigger a manual cache refresh
+2. Check the cache health status in the analytics section
+3. Verify that the Plex/Tautulli instances are still reachable
+4. Review the `CacheRefreshStatus` for error details
+
+### "Tautulli data not appearing"
+
+**Causes:**
+- Tautulli instance not added or misconfigured
+- Tautulli is not connected to the same Plex server
+- Tautulli API key is incorrect
+
+**Solutions:**
+1. Verify Tautulli is added in **Settings -> Services**
+2. Test the Tautulli connection
+3. Confirm Tautulli is monitoring the correct Plex server
+4. Check that the Tautulli API key matches (Settings -> Web Interface in Tautulli)
+
+### "Now Playing shows no streams"
+
+**Causes:**
+- No one is currently watching anything
+- Plex connection is stale
+- Session snapshot not yet captured
+
+**Solutions:**
+1. Start playing something on Plex to verify
+2. Check the Plex instance connection status
+3. Wait a few seconds for the next refresh cycle
+
+### "Analytics charts are empty"
+
+**Causes:**
+- Insufficient watch history data
+- Tautulli not connected (required for most analytics)
+- Cache not yet populated
+
+**Solutions:**
+1. Ensure Tautulli is configured and connected
+2. Allow time for watch history to accumulate
+3. Trigger a cache refresh to pull latest data
+
+---
+
+## API Reference
+
+### Now Playing
+
+```bash
+GET /api/plex/now-playing/:instanceId
+```
+
+### On Deck
+
+```bash
+GET /api/plex/on-deck/:instanceId
+```
+
+### Recently Added
+
+```bash
+GET /api/plex/recently-added/:instanceId
+```
+
+### Watch History
+
+```bash
+GET /api/plex/analytics/history/:instanceId
+```
+
+### Watch Enrichment
+
+```bash
+GET /api/plex/watch-enrichment/:instanceId
+```
+
+### Cache Management
+
+```bash
+# Cache health status
+GET /api/plex/cache/health
+
+# Trigger cache refresh
+POST /api/plex/cache/refresh/:instanceId
+```
+
+### Analytics Endpoints
+
+```bash
+# User analytics
+GET /api/plex/analytics/users/:instanceId
+
+# Device analytics
+GET /api/plex/analytics/devices/:instanceId
+
+# Transcode analytics
+GET /api/plex/analytics/transcode/:instanceId
+
+# Codec analytics
+GET /api/plex/analytics/codec/:instanceId
+
+# Bandwidth analytics
+GET /api/plex/analytics/bandwidth/:instanceId
+
+# Quality score
+GET /api/plex/analytics/quality-score/:instanceId
+
+# Bandwidth forecast
+GET /api/plex/analytics/forecast/:instanceId
+
+# Collection statistics
+GET /api/plex/analytics/collections/:instanceId
+
+# Episode completion
+GET /api/plex/analytics/episode-completion/:instanceId
+
+# Series progress
+GET /api/plex/series-progress/:instanceId
+```
+
+### Server Identity
+
+```bash
+GET /api/plex/identity/:instanceId
+```
+
+### Tautulli
+
+```bash
+# Activity (current streams via Tautulli)
+GET /api/tautulli/activity/:instanceId
+
+# Watch history
+GET /api/tautulli/history/:instanceId
+
+# Server stats
+GET /api/tautulli/stats/:instanceId
+
+# Cache management
+GET /api/tautulli/cache/health
+POST /api/tautulli/cache/refresh/:instanceId
+```

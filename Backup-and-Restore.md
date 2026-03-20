@@ -18,12 +18,17 @@ Arr Dashboard includes a built-in encrypted backup system for easy migration and
 ### Always Included
 
 - User accounts (hashed passwords, TMDB API keys)
-- Service instances (Sonarr/Radarr/Prowlarr configurations)
+- Service instances (Sonarr/Radarr/Prowlarr/Lidarr/Readarr/Plex/Tautulli/Seerr configurations)
 - Service tags
 - OIDC provider configuration
 - WebAuthn passkey credentials
-- Hunting configurations
+- Hunting configurations and search history (`HuntConfig`, `HuntLog`, `HuntSearchHistory`)
+- Library cleanup data (`LibraryCleanupConfig`, `LibraryCleanupRule`, `LibraryCleanupApproval`, `LibraryCleanupLog`)
+- Notification settings (`NotificationChannel`, `NotificationSubscription`, `NotificationLog`, `NotificationRule`, `NotificationAggregationConfig`, `VapidKeys`)
+- Naming scheme configurations (`NamingConfig`, `NamingDeployHistory`)
+- Seerr action log (`SeerrActionLog`)
 - Backup settings
+- System settings
 - Encryption keys and session secrets
 
 ### Optional (TRaSH Data)
@@ -36,6 +41,17 @@ Enable "Include TRaSH Data" in backup settings to include:
 - TRaSH cache
 
 > **Note:** TRaSH data can be large. If excluded, TRaSH data will be re-synced from GitHub after restore.
+
+### Cache Data (Not Included)
+
+The following cache data is not included in backups as it is automatically rebuilt:
+
+- Plex library and episode cache (`PlexCache`, `PlexEpisodeCache`)
+- Tautulli watch history cache (`TautulliCache`)
+- Cache refresh status (`CacheRefreshStatus`)
+- Session snapshots for now-playing (`SessionSnapshot`)
+
+These caches are automatically repopulated from your Plex and Tautulli instances after a restore.
 
 ---
 
@@ -121,6 +137,7 @@ Backups are stored in `/config/backups/`:
 - **Docker:** Application automatically restarts
 - **Development:** Manually restart the server
 - Your session will be invalidated - log in with restored credentials
+- Plex/Tautulli caches will rebuild automatically on next refresh
 
 > **Warning:** Restore completely overwrites your current database. Create a backup first if needed.
 
@@ -172,6 +189,8 @@ Configure in **Settings → Backup**:
 - Verify TMDB API key
 - Test authentication methods
 - Check TRaSH templates (if included)
+- Verify notification channels are working
+- Confirm library cleanup rules restored correctly
 
 ---
 

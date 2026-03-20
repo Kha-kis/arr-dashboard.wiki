@@ -1,6 +1,6 @@
 # Hunting / Auto-Search Guide
 
-The Hunting feature automatically searches for missing content and quality upgrades across your Sonarr and Radarr instances.
+The Hunting feature automatically searches for missing content and quality upgrades across your Sonarr, Radarr, Lidarr, and Readarr instances.
 
 ## Overview
 
@@ -9,7 +9,12 @@ Hunting automates what you'd normally do manually:
 - **Missing Content Search** - Find movies and episodes that haven't been downloaded yet
 - **Quality Upgrades** - Find better quality versions of content you already have
 
-Each instance can be configured independently with its own schedule, filters, and rate limits.
+Each Sonarr, Radarr, Lidarr, and Readarr instance can be configured independently with its own schedule, filters, and rate limits.
+
+### v2.9 Improvements
+
+- **Complete wanted list pagination** - Hunting now paginates through the entire wanted list, correctly handling large libraries that exceed a single API page
+- **Search history tracking** - Previously searched items are tracked to avoid redundant searches; includes a reset option to re-search everything
 
 ---
 
@@ -30,7 +35,7 @@ Or access the dedicated Hunting page via the sidebar for an overview of all inst
 
 ### Per-Instance Settings
 
-Each Sonarr/Radarr instance has its own hunting configuration:
+Each Sonarr/Radarr/Lidarr/Readarr instance has its own hunting configuration:
 
 | Setting | Description |
 |---------|-------------|
@@ -161,7 +166,7 @@ Hunt logs are retained for 30 days by default.
 
 ### Coordinate Multiple Instances
 
-If you have multiple Radarr/Sonarr instances:
+If you have multiple Sonarr/Radarr/Lidarr/Readarr instances:
 - Stagger their schedules to avoid simultaneous searches
 - Consider different instances for different purposes (4K vs 1080p)
 
@@ -213,7 +218,7 @@ If you have multiple Radarr/Sonarr instances:
 - Network issues
 
 **Solutions:**
-1. Check instance logs in Sonarr/Radarr
+1. Check instance logs in your *arr app
 2. Verify indexers are working
 3. Check network connectivity
 
