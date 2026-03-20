@@ -7,26 +7,38 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 ### Getting Started
 - [[Quick Start]] - Get up and running in 5 minutes
 - [[Environment Variables]] - Complete configuration reference
+- [[Settings]] - Configure services, auth, appearance, and system
 - [[Unraid Deployment]] - Unraid-specific installation guide
 
-### Features
-- [[TRaSH Guides Integration]] - Quality profiles, custom formats, and naming schemes
+### Core Features
+- [[Dashboard]] - Queue, statistics, Plex widgets, and activity overview
+- [[Library and Search]] - Browse your library, search indexers, manage content
+- [[Calendar and History]] - Upcoming releases and download history
+- [[Statistics]] - Aggregated health and library metrics
+- [[Discover]] - TMDB trending, popular, and upcoming content
+
+### Integrations
+- [[Plex and Tautulli Integration]] - Now playing, analytics, watch history
+- [[Seerr Integration]] - Media request management and approval
+- [[Lidarr and Readarr Support]] - Music and book management
+- [[TRaSH Guides Integration]] - Quality profiles, custom formats, and naming
 - [[Naming Scheme Deployment]] - Deploy TRaSH naming conventions
+
+### Automation
 - [[Hunting Auto Search]] - Automated missing content search
+- [[Queue Cleaner]] - Automated queue management
 - [[Library Cleanup]] - Rule-based library cleanup with approval workflow
 - [[Notification System]] - Multi-channel notification system
-- [[Queue Cleaner]] - Automated queue management
-- [[Plex and Tautulli Integration]] - Media server analytics and now playing
-- [[Seerr Integration]] - Request management and approval
-- [[Lidarr and Readarr Support]] - Music and book management
-- [[Incognito Mode]] - Hide sensitive data for screenshots
-- [[Backup and Restore]] - Encrypted backup system
 
-### Security & Auth
+### Security & Privacy
 - [[Authentication Guide]] - Password, OIDC, and Passkey setup
+- [[Security Best Practices]] - Hardening and deployment recommendations
+- [[Incognito Mode]] - Hide sensitive data for screenshots and demos
 
-### Help
+### Maintenance
+- [[Backup and Restore]] - Encrypted backup system
 - [[Troubleshooting]] - Common issues and solutions
+- [[FAQ]] - Frequently asked questions
 
 ---
 
