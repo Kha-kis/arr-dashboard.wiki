@@ -11,21 +11,22 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 
 ### Features
 - [[TRaSH Guides Integration]] - Quality profiles, custom formats, and naming schemes
-- [[Hunting Auto-Search]] - Automated missing content search
+- [[Naming Scheme Deployment]] - Deploy TRaSH naming conventions
+- [[Hunting Auto Search]] - Automated missing content search
 - [[Library Cleanup]] - Rule-based library cleanup with approval workflow
-- [[Notifications]] - Multi-channel notification system
-- [[Queue Cleaner]] - Queue issue management
-- [[Plex and Tautulli]] - Media server analytics and now playing
-- [[Seerr Seerr Integration]] - Request management
+- [[Notification System]] - Multi-channel notification system
+- [[Queue Cleaner]] - Automated queue management
+- [[Plex and Tautulli Integration]] - Media server analytics and now playing
+- [[Seerr Integration]] - Request management and approval
+- [[Lidarr and Readarr Support]] - Music and book management
+- [[Incognito Mode]] - Hide sensitive data for screenshots
 - [[Backup and Restore]] - Encrypted backup system
 
-### Security
+### Security & Auth
 - [[Authentication Guide]] - Password, OIDC, and Passkey setup
-- [[Security Best Practices]] - Hardening recommendations
 
 ### Help
 - [[Troubleshooting]] - Common issues and solutions
-- [[FAQ]] - Frequently asked questions
 
 ---
 
@@ -45,7 +46,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Queue Cleaner** | Identify and resolve queue issues across instances |
 | **Plex/Tautulli Analytics** | Now playing, watch history, on-deck, and library stats |
 | **Seerr** | View and manage media requests from the dashboard |
-| **Notifications** | Multi-channel alerts (Discord, Slack, Telegram, Email, Gotify, Ntfy, Pushover, Webhooks) |
+| **Notifications** | Multi-channel alerts (Discord, Telegram, Email, Gotify, Ntfy, Pushover, Slack, Webhooks) |
 | **Multi-Auth** | Password, OIDC, or Passkey authentication |
 | **Encrypted Backups** | AES-256-GCM encrypted backup system |
 | **Validation Health** | Runtime validation monitoring with drift detection |
@@ -68,9 +69,8 @@ Arr Dashboard consolidates your media automation management into a single interf
 
 **Current Version:** 2.9.1
 
-See the [Release Notes](https://github.com/Kha-kis/arr-dashboard/blob/main/RELEASE_NOTES.md) for version history.
+See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
 ## Support
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/Kha-kis/arr-dashboard/issues)
-- **Discussions:** [Community discussions](https://github.com/Kha-kis/arr-dashboard/discussions)
