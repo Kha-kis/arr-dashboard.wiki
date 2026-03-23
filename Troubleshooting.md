@@ -523,7 +523,7 @@ docker logs --tail 100 arr-dashboard
 1. Check release notes for breaking changes
 2. Pull specific working version:
    ```bash
-   docker pull khak1s/arr-dashboard:2.9.1
+   docker pull khak1s/arr-dashboard:2.9.3
    ```
 3. Restore from backup if needed
 
@@ -555,7 +555,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.9.1)
+- **Version:** (e.g., 2.9.3)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
