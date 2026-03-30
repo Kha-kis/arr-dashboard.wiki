@@ -555,7 +555,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.9.3)
+- **Version:** (e.g., 2.12.0)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
