@@ -72,7 +72,7 @@ docker logs arr-dashboard
    ```
 2. Ensure config directory is writable
 3. For Unraid: Use `PUID=99`, `PGID=100`
-4. Do **not** use `--user` or `securityContext.runAsUser` — the container must start as root to handle permissions internally via `PUID`/`PGID`
+4. If using `--user` (rootless mode): Ensure `/config` is owned by the specified UID:GID (e.g., `chown 1000:1000 /path/to/config`)
 
 ---
 

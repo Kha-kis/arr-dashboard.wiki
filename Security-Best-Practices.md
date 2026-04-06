@@ -99,15 +99,22 @@ services:
 
 ### Non-Root Application Process
 
-The container starts as root to set up permissions, then drops privileges to run the application as a non-root user. Use `PUID` and `PGID` to control which user the app runs as:
+Two modes are supported for running the application as a non-root user:
 
+**PUID/PGID (default):** Container starts as root, sets up permissions, then drops privileges:
 ```yaml
 environment:
   - PUID=1000
   - PGID=1000
 ```
 
-> **Note:** Do not use Docker's `--user` flag or Kubernetes `securityContext.runAsUser` — these bypass the internal permission setup and will cause startup errors. The `PUID`/`PGID` approach follows the [LinuxServer.io convention](https://docs.linuxserver.io/general/understanding-puid-and-pgid).
+**Rootless (`--user`):** Run the container directly as a non-root user — no root required:
+```yaml
+user: "1000:1000"
+```
+> Ensure `/config` is writable by the specified UID:GID. PUID/PGID env vars are ignored in rootless mode.
+
+The rootless mode is recommended for Kubernetes (`securityContext.runAsUser`) and security-hardened deployments.
 
 ---
 

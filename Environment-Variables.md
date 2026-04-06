@@ -20,7 +20,11 @@ id -u  # PUID
 id -g  # PGID
 ```
 
-> **Important:** The container must start as root. Do not use Docker's `--user` flag or Kubernetes `securityContext.runAsUser` — these bypass the internal permission setup and privilege drop. Use `PUID`/`PGID` environment variables instead.
+> **Two modes are supported:**
+>
+> **PUID/PGID (default):** Container starts as root, sets up permissions, then drops privileges. Follows the [LinuxServer.io convention](https://docs.linuxserver.io/general/understanding-puid-and-pgid).
+>
+> **Rootless (`--user`):** Run with `--user UID:GID` or Kubernetes `securityContext.runAsUser`. No root required — ideal for security-hardened deployments. Ensure `/config` is writable by the specified user. PUID/PGID env vars are ignored in this mode.
 
 **Common values:**
 - Linux: Usually `1000`/`1000`
