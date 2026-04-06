@@ -20,6 +20,8 @@ id -u  # PUID
 id -g  # PGID
 ```
 
+> **Important:** The container must start as root. Do not use Docker's `--user` flag or Kubernetes `securityContext.runAsUser` — these bypass the internal permission setup and privilege drop. Use `PUID`/`PGID` environment variables instead.
+
 **Common values:**
 - Linux: Usually `1000`/`1000`
 - Unraid: `99`/`100`
