@@ -303,6 +303,39 @@ To avoid notification storms, you can configure aggregation:
 | **Max Batch Size** | Maximum items per batch (2-100) |
 | **Enabled** | Toggle aggregation per event type |
 
+### Quiet Hours (v2.14.0+)
+
+Quiet hours defer non-critical notifications during a time window you choose — for example, overnight or during work meetings — without dropping them outright.
+
+**How it works:**
+- Create a notification rule with the action type **Quiet Hours**
+- Set a **start time**, **end time** (both in `HH:MM` 24-hour format), and an IANA **timezone** (e.g., `America/New_York`, `Europe/London`)
+- Overnight ranges are supported (e.g., `22:00` → `06:00` crosses midnight)
+- During the window, non-critical notifications are held in an in-memory queue (up to 200 items)
+- When the window ends, all deferred notifications are flushed in the order they arrived
+- Notifications check the window every 60 seconds
+
+**Critical events always bypass quiet hours** — these are delivered immediately regardless of the time window:
+
+- `SYSTEM_ERROR` - System-level error
+- `ACCOUNT_LOCKED` - Admin account locked
+- `LOGIN_FAILED` - Failed login attempt (potential brute force)
+- `SERVICE_CONNECTION_FAILED` - Service instance became unreachable
+- `BACKUP_FAILED` - Automated backup failed
+
+**Fields:**
+
+| Field | Description |
+|-------|-------------|
+| **Start Time** | When the quiet window begins (`HH:MM`, 24-hour) |
+| **End Time** | When the quiet window ends (`HH:MM`, 24-hour) |
+| **Timezone** | IANA timezone name (e.g., `America/New_York`) |
+
+**Gotchas:**
+- Malformed config (invalid timezone, bad time format) causes the rule to **fail closed** — non-critical notifications are suppressed to protect you from unexpected behavior. Always test with a known-good timezone.
+- The deferred queue is capped at 200 entries. If a long quiet window produces more than 200 notifications, the oldest entries are dropped (FIFO) to make room.
+- Quiet hours are enforced in-memory. Arr Dashboard restarts will drop any pending deferred notifications — use wisely for long windows.
+
 ---
 
 ## Notification Logs

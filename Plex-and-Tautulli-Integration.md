@@ -33,16 +33,41 @@ Tautulli is optional but strongly recommended for full analytics capabilities.
 
 ### Adding a Plex Instance
 
-1. Log in to Arr Dashboard
-2. Go to **Settings -> Services**
-3. Click **Add Instance**
-4. Select **Plex** as the service type
-5. Enter:
+You can add a Plex instance in two ways: **OAuth-assisted setup** (recommended) or manual URL + token entry.
+
+#### Option A: Connect with Plex (OAuth)
+
+Introduced in v2.14.0, the Plex OAuth flow signs you in to plex.tv, auto-discovers your reachable Plex servers, and fills in the URL and token for you.
+
+1. Go to **Settings → Services**
+2. Click **Add Instance** and select **Plex** as the service type
+3. Click the **Connect with Plex** button
+4. A popup opens on plex.tv — sign in and approve the authorization
+5. After approval, Arr Dashboard discovers servers linked to your Plex account and displays a list with:
+   - Server name and version
+   - Per-connection badges (**Local**, **Remote**, **Relay**) with reachability status
+   - An SSL indicator
+   - A **Recommended** label on the best reachable local connection
+6. Select a server — the best reachable connection is pre-selected and the form fields (Name, Base URL, API Key) are auto-filled
+7. Click **Save**
+
+In **edit mode**, the button is labelled **Reconnect with Plex** and allows re-scanning without losing your existing instance.
+
+#### Option B: Manual Entry
+
+If you prefer to enter the details yourself (for example, to use a specific non-recommended connection):
+
+1. Go to **Settings → Services**
+2. Click **Add Instance**
+3. Select **Plex** as the service type
+4. Enter:
    - **Name** - A friendly label (e.g., "Main Plex Server")
    - **URL** - Your Plex server URL (e.g., `http://192.168.1.100:32400`)
    - **API Key** - Your Plex authentication token
-6. Click **Test Connection** to verify
-7. Click **Save**
+5. Click **Test Connection** to verify
+6. Click **Save**
+
+> **Tip:** Manual entry remains available below the OAuth section as an "or enter manually" divider. Nothing is forced — the OAuth flow is a convenience, not a requirement.
 
 ### Adding a Tautulli Instance
 
@@ -58,12 +83,25 @@ Tautulli is optional but strongly recommended for full analytics capabilities.
 
 ### Finding Your Plex Token
 
-If you do not already have your Plex token:
+If you prefer manual setup and do not already have your Plex token:
 
 1. Sign in to Plex Web App
 2. Navigate to any media item and click **Get Info** (or **...** -> **Get Info**)
 3. Click **View XML** at the bottom
 4. Look for `X-Plex-Token=` in the URL bar
+
+> **Tip:** OAuth setup handles this automatically — you only need the manual token for edge cases (for example, using a non-discovered connection or a server-specific token).
+
+### OAuth Setup Gotchas
+
+The OAuth flow is designed to be low-friction, but a few situations can cause it to fail:
+
+| Issue | Cause | Resolution |
+|-------|-------|------------|
+| **"Popup was blocked"** | Browser popup blocker | Allow popups for Arr Dashboard and retry |
+| **Times out after 2 minutes** | Authorization not approved in time | Close the popup and click **Connect with Plex** again to restart the flow |
+| **All connections unreachable** | Network isolation between Arr Dashboard and Plex | Fall back to manual entry using the address you know works from the Arr Dashboard host |
+| **Relay-only servers** | Plex relay connections are excluded from discovery by design | Use a direct-IP or plex.direct connection, or manual entry |
 
 ---
 

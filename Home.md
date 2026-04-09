@@ -1,6 +1,6 @@
 # Arr Dashboard Documentation
 
-Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard for managing multiple **Sonarr**, **Radarr**, **Prowlarr**, **Lidarr**, **Readarr**, **Plex**, **Tautulli**, and **Seerr** instances.
+Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard for managing multiple **Sonarr**, **Radarr**, **Prowlarr**, **Lidarr**, **Readarr**, **Plex**, **Tautulli**, **Jellyfin**, **Emby**, and **Seerr** instances.
 
 ## Quick Links
 
@@ -19,6 +19,7 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 
 ### Integrations
 - [[Plex and Tautulli Integration]] - Now playing, analytics, watch history
+- [[Jellyfin and Emby Integration]] - Media server analytics at full Plex parity
 - [[Seerr Integration]] - Media request management and approval
 - [[Lidarr and Readarr Support]] - Music and book management
 - [[TRaSH Guides Integration]] - Quality profiles, custom formats, and naming
@@ -57,6 +58,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Library Cleanup** | Rule-based cleanup with approval workflow |
 | **Queue Cleaner** | Identify and resolve queue issues across instances |
 | **Plex/Tautulli Analytics** | Now playing, watch history, on-deck, and library stats |
+| **Jellyfin/Emby Analytics** | Full-parity analytics without needing a separate Tautulli layer |
 | **Seerr** | View and manage media requests from the dashboard |
 | **Notifications** | Multi-channel alerts (Discord, Telegram, Email, Gotify, Ntfy, Pushover, Slack, Webhooks) |
 | **Multi-Auth** | Password, OIDC, or Passkey authentication |
@@ -75,6 +77,8 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Readarr** | *arr | Book management |
 | **Plex** | Media Server | Library and playback |
 | **Tautulli** | Analytics | Plex watch history and stats |
+| **Jellyfin** | Media Server | Library, playback, and native analytics |
+| **Emby** | Media Server | Library, playback, and native analytics (shares Jellyfin backend) |
 | **Seerr** | Requests | Media request management |
 
 ## Version

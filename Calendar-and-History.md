@@ -61,6 +61,10 @@ Calendar cards include direct links to external resources when available:
 
 The calendar displays a rolling window of dates centered on the current day, showing both recent past releases and upcoming future releases. Navigate forward and backward through dates using the date controls.
 
+### Week Start Day (v2.14.0+)
+
+The Grid view's first column can be set to either **Sunday** or **Monday**. Configure this in **Settings → Appearance → Week Starts On**. The preference is stored per-browser in local storage, so each device you use can have its own choice.
+
 ---
 
 ## History Page

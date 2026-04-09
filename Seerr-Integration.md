@@ -14,7 +14,7 @@ With a Seerr instance connected, you get:
 - **Audit History** - Complete action log of all request decisions
 - **Library Enrichment** - Request status badges on library and discover pages
 
-Both Seerr are supported through the same integration. The dashboard auto-detects which variant you are running.
+Both **Jellyseerr** and **Overseerr** are supported through the same integration. The dashboard auto-detects which variant you are running and labels it "Seerr" throughout the UI.
 
 ---
 
@@ -22,8 +22,8 @@ Both Seerr are supported through the same integration. The dashboard auto-detect
 
 Before setting up the integration:
 
-1. A running **Seerr** or **Seerr** instance
-2. An API key from your Seerr instance (Settings -> General -> API Key)
+1. A running **Jellyseerr** or **Overseerr** instance
+2. An API key from your Seerr instance (Settings → General → API Key) — or an admin Plex account to use auto-setup
 3. Network connectivity between Arr Dashboard and the Seerr instance
 
 ---
@@ -32,21 +32,51 @@ Before setting up the integration:
 
 ### Adding a Seerr Instance
 
-1. Log in to Arr Dashboard
-2. Go to **Settings -> Services**
-3. Click **Add Instance**
-4. Select **Seerr** as the service type
-5. Enter:
+You can add a Seerr instance in two ways: **auto-setup via Plex sign-in** (recommended if you use Plex with Seerr) or manual URL + API key entry.
+
+#### Option A: Sign in to Seerr with Plex (Auto-Setup)
+
+Introduced in v2.14.0, this flow reuses your Plex account to authenticate to Seerr and pulls the API key automatically, so you never have to touch Seerr's settings page.
+
+1. Go to **Settings → Services**
+2. Click **Add Instance** and select **Seerr** as the service type
+3. Enter a **Name** and the **Base URL** of your Seerr instance (e.g., `http://192.168.1.100:5055`)
+4. Click **Sign in to Seerr with Plex**
+   - If you haven't connected Plex yet, the button triggers the Plex OAuth popup first (see [Plex OAuth](Plex-and-Tautulli-Integration#adding-a-plex-instance))
+5. Once Plex authorizes, Arr Dashboard:
+   - Authenticates to Seerr using your Plex token
+   - Fetches the Seerr API key from the admin settings endpoint
+   - Auto-fills the **API Key** field
+6. Click **Save**
+
+> **Tip:** The **Base URL** must be filled in before the **Sign in to Seerr with Plex** button becomes available. In edit mode, the button is labelled **Re-authenticate Seerr with Plex**.
+
+**Requirements for auto-setup:**
+
+- Your Plex account must have **admin access** on the Seerr instance (regular users cannot read the settings endpoint)
+- The Seerr instance must have **Plex login enabled** (Settings → Users → Enable Plex Login)
+- The Base URL must be reachable from the Arr Dashboard host
+
+If auto-setup fails, you'll see a specific error message explaining the cause (admin access missing, Plex sign-in disabled, URL unreachable, etc.). You can always fall back to manual entry below.
+
+#### Option B: Manual Entry
+
+1. Go to **Settings → Services**
+2. Click **Add Instance**
+3. Select **Seerr** as the service type
+4. Enter:
    - **Name** - A friendly label (e.g., "Seerr")
    - **URL** - Your Seerr URL (e.g., `http://192.168.1.100:5055`)
    - **API Key** - Your Seerr API key
-6. Click **Test Connection** to verify
-7. Click **Save**
+5. Click **Test Connection** to verify
+6. Click **Save**
 
 ### Finding Your Seerr API Key
 
+If you need to find the key manually (or if auto-setup isn't an option):
+
 1. Log in to your Seerr instance as an admin
-2. Navigate to **Settings -> General**
+2. Navigate to **Settings → General**
 3. Copy the **API Key** value
 
 ---

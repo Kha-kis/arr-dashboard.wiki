@@ -6,11 +6,11 @@ The Settings page is where you configure all aspects of Arr Dashboard, from serv
 
 Settings is organized into the following tabs:
 
-- **Services** -- Manage *arr, Plex, Tautulli, and Seerr connections
+- **Services** -- Manage *arr, Plex, Tautulli, Jellyfin, Emby, and Seerr connections
 - **Tags** -- Organize instances with tags and storage groups
 - **Account** -- Username and TMDB API key
 - **Auth** -- Password, passkeys, OIDC, and session management
-- **Appearance** -- Theme color and dark mode
+- **Appearance** -- Theme color, dark mode, and calendar week start
 - **Backup** -- Database backup configuration and restore
 - **Notifications** -- Notification channel setup (see [Notification System](Notification-System))
 - **System** -- System info, ports, and restart
@@ -32,7 +32,9 @@ The Services tab is where you add, edit, and manage connections to all supported
 | **Readarr** | *arr | Book management |
 | **Plex** | Media Server | Library and playback |
 | **Tautulli** | Analytics | Plex watch history enrichment |
-| **Jellyseerr/Overseerr** | Requests | Media request management |
+| **Jellyfin** | Media Server | Library, playback, and native analytics |
+| **Emby** | Media Server | Library, playback, and native analytics (shares Jellyfin backend) |
+| **Seerr** (Jellyseerr/Overseerr) | Requests | Media request management |
 
 ### Adding a Service Instance
 
@@ -160,6 +162,40 @@ Choose from 10 accent color themes that apply across the entire interface:
 ### Dark Mode
 
 Toggle between dark and light mode, or set to follow system preference. Dark mode is the default and recommended setting.
+
+### Week Starts On (v2.14.0+)
+
+Choose whether the calendar week starts on **Sunday** or **Monday**. This controls the column layout of the [Calendar](Calendar-and-History) grid view.
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Week Starts On** | Sunday | Toggle between Sunday and Monday as the first day of the calendar week |
+
+The setting is stored in your browser's local storage (key: `arr-first-day-of-week`), so each browser / device has its own preference. It does not sync across devices.
+
+---
+
+## Navigation & Sidebar
+
+### Collapsible Sidebar Groups (v2.14.0+)
+
+The sidebar is organized into four collapsible groups for easier navigation in large feature sets:
+
+| Group | Contents |
+|-------|----------|
+| **Overview** | Pulse, Dashboard, Calendar, Statistics |
+| **Media** | Discover, Library, Search, Requests |
+| **Maintenance** | Hunting, Queue Cleaner, Library Cleanup, History |
+| **Configuration** | Indexers, TRaSH Guides, Settings |
+
+**Behavior:**
+- Click a group header to collapse or expand that group
+- Collapse state is persisted across sessions (stored in local storage)
+- The group containing the currently active page is **automatically expanded** on navigation, so you never lose your place
+- Collapsed groups show an indicator dot in the header if the active page lives within them
+- Groups are **accessible** — headers are buttons with `aria-expanded`, and items are keyboard-navigable
+
+The grouping layout itself is fixed and not user-configurable.
 
 ---
 

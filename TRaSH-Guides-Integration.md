@@ -107,7 +107,7 @@ Before applying changes, Arr Dashboard shows a preview:
 - What will be created
 - What will be modified
 - What will be removed
-- Potential conflicts
+- Potential conflicts (naming collisions and mutually exclusive custom formats)
 
 ### Deploying to Instances
 
@@ -124,6 +124,18 @@ If conflicts are detected (e.g., existing profile with same name):
 - **Overwrite** - Replace existing configuration
 - **Rename** - Create new profile with different name
 - **Skip** - Don't deploy to this instance
+
+### Custom Format Conflict Detection (v2.14.0+)
+
+Arr Dashboard integrates the upstream TRaSH Guides [`conflicts.json`](https://github.com/TRaSH-Guides/Guides) registry to warn when **mutually exclusive custom formats** are about to be deployed together.
+
+**How it works:**
+- The deployment preview cross-references selected custom formats against the TRaSH conflict list
+- If mutually exclusive pairs are detected, a warning appears in the preview: *"Mutually exclusive Custom Formats selected: [CF1] and [CF2]. These CFs conflict with each other — using both may cause unexpected scoring behavior."*
+- Warnings are **advisory only** — they do not block deployment. You can acknowledge the conflict and proceed, which is useful if you've intentionally overridden the upstream guidance.
+- Conflict data is fetched alongside other TRaSH Guides data and is kept in sync automatically.
+
+**Gotcha:** Conflict detection requires the TRaSH cache to have `conflicts.json` loaded. If the cache is fresh and the feature is unavailable, trigger a manual **Check for Updates** to force a re-fetch.
 
 ### Automatic Backups
 
@@ -196,6 +208,33 @@ Force a sync check:
 - Only available for recent deployments
 - Requires the backup snapshot to exist
 - Some manual changes may not be captured
+
+---
+
+## Quality Size Presets
+
+### Applying Quality Size Presets
+
+TRaSH Guides publishes recommended quality size ranges (minimum, preferred, maximum) for each quality level. Arr Dashboard's **Quality Size Manager** lets you preview and apply these presets to your instances:
+
+1. Navigate to **TRaSH Guides → Quality Sizes**
+2. Select a preset (e.g., "Movies HD Bluray-1080p Remux")
+3. Review the preview — the current instance values are shown alongside the preset values
+4. Click **Apply** to push the preset to the selected instance(s)
+
+### Upstream Update Warnings (v2.14.0+)
+
+When you preview a preset you've previously applied, Arr Dashboard compares a SHA-256 hash of the current upstream data against the hash recorded at your last successful apply. If they differ, a banner is displayed:
+
+> *This preset has been updated since you last applied it. Review the changes below and re-apply to update your instance.*
+
+**How it works:**
+- The preset's upstream data is hashed (content-addressed) and stored when you apply
+- Future previews re-hash the upstream data and compare
+- Advisory only — you decide whether and when to re-apply
+- The banner disappears once you re-apply, and the new hash becomes the baseline
+
+This lets you stay aligned with TRaSH updates without surprise — you see exactly when upstream guidance has changed.
 
 ---
 

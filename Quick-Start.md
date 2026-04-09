@@ -13,7 +13,9 @@ Get Arr Dashboard running in 5 minutes.
   - **Readarr** - Book management
   - **Plex** - Media server
   - **Tautulli** - Plex analytics (requires Plex)
-  - **Seerr** - Media request management
+  - **Jellyfin** - Media server (full Plex parity, no Tautulli needed)
+  - **Emby** - Media server (shares Jellyfin backend)
+  - **Seerr** (Jellyseerr or Overseerr) - Media request management
 - API keys from the services you want to connect
 
 ## Installation
@@ -69,7 +71,9 @@ See [[Unraid Deployment]] for detailed Unraid instructions, or search "Arr Dashb
    - Choose **OIDC** if you use Authelia/Authentik
    - See [[Authentication Guide]] for details
 
-3. **Add your *arr instances**: Go to **Settings → Services**
+3. **Follow the Getting Started banner** (v2.14.0+): When you have fewer than three services configured, Arr Dashboard shows a **Getting Started** banner on the Services page that walks you through setup. It lists recommended services (Plex, Sonarr, Radarr, Seerr, Tautulli, Jellyfin, Emby, Prowlarr) with a description for each and marks Plex and Seerr with an **Auto-setup** badge if you want to use their OAuth flows. Click any service in the banner to jump straight into the add-instance form with that service type pre-selected.
+
+4. **Add your *arr instances**: Go to **Settings → Services**
    - Click **Add Service**
    - Enter a friendly name
    - Enter the URL (e.g., `http://sonarr:8989` or `http://192.168.1.100:8989`)
@@ -77,17 +81,33 @@ See [[Unraid Deployment]] for detailed Unraid instructions, or search "Arr Dashb
    - Select the service type (Sonarr, Radarr, Prowlarr, Lidarr, or Readarr)
    - Click **Test Connection**, then **Save**
 
-4. **Add Plex** (optional): Go to **Settings → Services**
-   - Add a Plex service with your Plex server URL and token
+   > **Tip:** After you've added your first service, the form will offer **URL suggestions** for companion services. For example, if you added Plex at `192.168.1.100:32400`, the form will suggest `192.168.1.100:5055` for Seerr and `192.168.1.100:8181` for Tautulli. Click a suggestion to auto-fill the URL.
+
+5. **Add Plex** (optional): Go to **Settings → Services**
+   - Use the **Connect with Plex** button for OAuth-assisted setup (v2.14.0+), which signs you in via plex.tv and auto-fills the URL and token — or enter them manually
    - Optionally add Tautulli for enriched watch history and analytics
+   - See [[Plex and Tautulli Integration]] for the full OAuth walkthrough
 
-5. **Add Seerr** (optional): Go to **Settings → Services**
-   - Add a Seerr service with your Seerr URL and API key
+6. **Add Jellyfin or Emby** (optional): Go to **Settings → Services**
+   - Select **Jellyfin** or **Emby**, enter the URL and API key
+   - Jellyfin/Emby include full analytics natively — no separate Tautulli-equivalent is required
+   - See [[Jellyfin and Emby Integration]] for details
+
+7. **Add Seerr** (optional): Go to **Settings → Services**
+   - Enter the Seerr Base URL and use **Sign in to Seerr with Plex** (v2.14.0+) to pull the API key automatically via your Plex account — or enter the key manually
    - Manage media requests directly from the dashboard
+   - See [[Seerr Integration]] for the full setup walkthrough
 
-6. **Optional: Add TMDB API key**: For the Discover page
+8. **Optional: Add TMDB API key**: For the Discover page
    - Get a free API key from [TMDB](https://www.themoviedb.org/settings/api)
    - Go to **Settings → Account → TMDB API Key**
+
+### Connection Test Feedback (v2.14.0+)
+
+When you click **Test Connection**, Arr Dashboard shows detailed results:
+
+- **Success**: displays the service version (e.g., `v2.17.0`) so you can confirm you're on a supported release
+- **Failure**: shows a specific error message with troubleshooting hints — common causes include an authentication proxy intercepting requests, incorrect API key, or an unreachable URL
 
 ## Verify Installation
 
@@ -108,7 +128,8 @@ After setup, you should see:
 - [[Notifications]] - Configure Discord, Slack, Telegram, Email, and other notification channels
 - [[Library Cleanup]] - Set up rule-based library cleanup with approval workflow
 - [[Queue Cleaner]] - Manage and resolve queue issues across instances
-- [[Plex and Tautulli]] - Set up media server analytics
+- [[Plex and Tautulli Integration]] - Set up Plex media server analytics
+- [[Jellyfin and Emby Integration]] - Set up Jellyfin/Emby media server analytics
 - [[Backup and Restore]] - Configure backups
 - [[Authentication Guide]] - Set up OIDC or Passkeys
 
