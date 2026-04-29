@@ -1,19 +1,28 @@
 # Plex & Tautulli Integration Guide
 
-The Plex and Tautulli integration brings media server analytics directly into Arr Dashboard, providing real-time stream monitoring, watch history, library statistics, and more.
+The Plex integration brings media server analytics directly into Arr Dashboard, providing real-time stream monitoring, watch history, library statistics, and more. Tautulli is supported as an **optional enrichment source**.
+
+> **What changed in v2.17.0:** the Plex Statistics tab no longer requires Tautulli. All analytics — leaderboards, transcode breakdown, bandwidth, user activity, codec distribution, quality score, forecasting — flow from Arr Dashboard's own session-snapshot capture, taken every 5 minutes whenever streams are active. Tautulli, when configured, enriches captured sessions with richer codec, LAN/WAN bandwidth, and platform metadata. See [Statistics](Statistics) for the full feature surface.
 
 ## Overview
 
-With Plex and Tautulli connected, you get:
+With Plex connected, you get:
 
-- **Now Playing** - Real-time view of active streams with transcode/direct play status and bandwidth
-- **Continue Watching / On Deck** - Resume where you left off
-- **Recently Added** - Latest media added to your Plex libraries
-- **Watch History** - Detailed viewing history enriched by Tautulli data
-- **Analytics** - User activity, device breakdown, codec distribution, quality scores, and bandwidth forecasting
-- **Library Enrichment** - Watch status overlaid on library items throughout the dashboard
+- **Now Playing** — Real-time view of active streams with transcode/direct play status and bandwidth
+- **Continue Watching / On Deck** — Resume where you left off
+- **Recently Added** — Latest media added to your Plex libraries
+- **Watch History** — Per-event activity log derived from session snapshots, with user attribution and transcode decision
+- **Statistics tab** — 14 cards: 6 leaderboards (Top + Most Popular × movies/shows/music), transcode/bandwidth/codec/device breakdowns, user analytics, watch history, quality score, bandwidth forecast, and a Plex-only Collection Stats card
+- **Library Enrichment** — Watch status overlaid on library items throughout the dashboard
 
-Plex provides the core media server data, while Tautulli enriches it with deeper watch history, user analytics, and activity tracking.
+When Tautulli is **also** configured, the same surfaces gain:
+
+- **Richer codec metadata** — More accurate stream-decision data on the codec/device cards
+- **LAN/WAN split** — Separate bandwidth sparklines for local vs. remote streams
+- **Platform fidelity** — More precise device/player labels in the device breakdown
+- A **"Tautulli enrichment active"** badge in the source banner so you can confirm enrichment is flowing
+
+Tautulli is **not** required for any of the headline features above. Configure it when you want richer enrichment, skip it when you don't.
 
 ---
 
@@ -22,10 +31,8 @@ Plex provides the core media server data, while Tautulli enriches it with deeper
 Before setting up the integration:
 
 1. A running **Plex Media Server** with a valid Plex token
-2. (Optional) A running **Tautulli** instance connected to your Plex server
-3. Network connectivity between Arr Dashboard and both services
-
-Tautulli is optional but strongly recommended for full analytics capabilities.
+2. Network connectivity between Arr Dashboard and the Plex server
+3. (Optional) A running **Tautulli** instance connected to your Plex server, for enrichment
 
 ---
 

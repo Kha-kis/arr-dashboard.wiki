@@ -8,7 +8,7 @@ The Dashboard is organized into three main tabs:
 
 - **Overview** -- Service statistics, media server widgets, and at-a-glance health
 - **Active Queue** -- Real-time download queue across all Sonarr, Radarr, Lidarr, and Readarr instances
-- **Activity** -- Now Playing streams and watch history from Plex/Tautulli
+- **Activity** -- Now Playing streams and watch history from Plex / Jellyfin / Emby (Tautulli optional for Plex enrichment)
 
 ---
 
@@ -98,7 +98,7 @@ The queue data refreshes automatically every **30 seconds** via background polli
 
 ## Activity Tab
 
-The Activity tab provides real-time media server monitoring when Plex and/or Tautulli are connected.
+The Activity tab provides real-time media server monitoring when Plex, Jellyfin, or Emby is connected. Tautulli is optional and enriches Plex session data when present.
 
 ### Now Playing Widget
 
@@ -115,7 +115,7 @@ The Now Playing widget updates on the same polling interval as the dashboard.
 
 ### Watch History
 
-Displays recent watch history enriched by Tautulli data:
+Displays recent watch history captured every 5 minutes from active sessions (enriched by Tautulli when configured):
 
 - Completed and in-progress watch sessions
 - Watch date, duration, and completion percentage

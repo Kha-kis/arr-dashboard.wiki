@@ -12,8 +12,8 @@ Get Arr Dashboard running in 5 minutes.
   - **Lidarr** - Music management
   - **Readarr** - Book management
   - **Plex** - Media server
-  - **Tautulli** - Plex analytics (requires Plex)
-  - **Jellyfin** - Media server (full Plex parity, no Tautulli needed)
+  - **Tautulli** - Optional Plex enrichment (richer codec/LAN-WAN/platform metadata; analytics work without it as of v2.17.0)
+  - **Jellyfin** - Media server with full Statistics-tab parity to Plex
   - **Emby** - Media server (shares Jellyfin backend)
   - **Seerr** (Jellyseerr or Overseerr) - Media request management
 - API keys from the services you want to connect
@@ -85,7 +85,7 @@ See [[Unraid Deployment]] for detailed Unraid instructions, or search "Arr Dashb
 
 5. **Add Plex** (optional): Go to **Settings → Services**
    - Use the **Connect with Plex** button for OAuth-assisted setup (v2.14.0+), which signs you in via plex.tv and auto-fills the URL and token — or enter them manually
-   - Optionally add Tautulli for enriched watch history and analytics
+   - Optionally add Tautulli for richer codec / LAN-WAN / platform enrichment on captured Plex sessions (analytics themselves work without it as of v2.17.0)
    - See [[Plex and Tautulli Integration]] for the full OAuth walkthrough
 
 6. **Add Jellyfin or Emby** (optional): Go to **Settings → Services**

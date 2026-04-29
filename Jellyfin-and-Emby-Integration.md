@@ -6,15 +6,15 @@ The Jellyfin and Emby integration brings media server analytics directly into Ar
 
 With a Jellyfin or Emby instance connected, you get:
 
-- **Now Playing** - Real-time view of active streams with transcode/direct play status and bandwidth
-- **Continue Watching / On Deck** - Resume where you left off
-- **Recently Added** - Latest media added to your libraries
-- **Watch History** - Detailed viewing history sourced directly from Jellyfin/Emby
-- **Analytics** - User activity, device breakdown, codec distribution, quality scores, and bandwidth forecasting
-- **Library Enrichment** - Watch status overlaid on library items throughout the dashboard
-- **Library Cleanup** - Watch-aware cleanup rules using Jellyfin/Emby data
+- **Now Playing** — Real-time view of active streams with transcode/direct play status and bandwidth
+- **Continue Watching / On Deck** — Resume where you left off
+- **Recently Added** — Latest media added to your libraries
+- **Watch History** — Detailed viewing history captured every 5 minutes from active sessions
+- **Statistics tab** (v2.17.0+) — A dedicated **Jellyfin** tab in the Statistics page renders 14 cards at full parity with the Plex tab: 6 leaderboards (Top + Most Popular × movies/shows/music), transcode/bandwidth/codec/device breakdowns, user analytics, watch history, quality score, and bandwidth forecast. See [Statistics](Statistics) for the full surface.
+- **Library Enrichment** — Watch status overlaid on library items throughout the dashboard
+- **Library Cleanup** — Watch-aware cleanup rules using Jellyfin/Emby data
 
-Unlike Plex, Jellyfin and Emby expose watch history and analytics directly through their own APIs — no separate analytics service (like Tautulli) is required.
+Jellyfin and Emby expose session data directly through their own APIs — no separate analytics service (like Plex's Tautulli) is needed. The Jellyfin Statistics tab works out of the box once an instance is configured; leaderboards populate as new sessions are captured.
 
 ## Jellyfin and Emby Share the Same Backend
 

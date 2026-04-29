@@ -18,7 +18,7 @@ Arr Dashboard supports 8 services:
 | **Lidarr** | Music management |
 | **Readarr** | Book management |
 | **Plex** | Media server (now playing, library, watch status) |
-| **Tautulli** | Plex analytics (watch history enrichment) |
+| **Tautulli** | Optional enrichment for Plex (richer codec / LAN-WAN / platform metadata) — analytics work without it as of v2.17.0 |
 | **Jellyseerr/Overseerr** | Media request management |
 
 You can connect multiple instances of any service.
