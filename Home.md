@@ -83,7 +83,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 
 ## Version
 
-**Current Version:** 2.16.2
+**Current Version:** 2.17.0
 
 See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
