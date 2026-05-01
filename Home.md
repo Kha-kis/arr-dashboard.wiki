@@ -29,6 +29,8 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 - [[Hunting Auto Search]] - Automated missing content search
 - [[Queue Cleaner]] - Automated queue management
 - [[Library Cleanup]] - Rule-based library cleanup with approval workflow
+- [[Auto Tagger]] - Criteria-based Sonarr/Radarr tagging with composite rules and Connect webhooks
+- [[Label Sync]] - Mirror tags any-to-any across Sonarr, Radarr, Plex, Jellyfin, Emby
 - [[Notification System]] - Multi-channel notification system
 
 ### Security & Privacy
@@ -56,6 +58,8 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **TRaSH Guides** | Apply quality profiles, custom formats, and naming schemes |
 | **Automated Hunting** | Auto-search for missing content and upgrades |
 | **Library Cleanup** | Rule-based cleanup with approval workflow |
+| **Auto-Tagger** | Criteria-based Sonarr/Radarr tagging with composite (AND/OR) rules, Connect webhooks for sub-second tagging, and TMDb/Trakt list-membership rule types |
+| **Label Sync** | Mirror tags any-to-any across Sonarr, Radarr, Plex, Jellyfin, and Emby |
 | **Queue Cleaner** | Identify and resolve queue issues across instances |
 | **Plex Analytics** | Now playing, watch history, on-deck, leaderboards, and a 14-card Statistics tab — Tautulli is now optional enrichment, not required |
 | **Jellyfin/Emby Analytics** | Full Plex-tab parity — same 14 cards, same leaderboards, sourced from native APIs |
