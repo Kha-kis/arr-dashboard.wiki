@@ -75,18 +75,36 @@ Tags are always merged into the destination's existing tag list — never replac
 - **No conflict resolution.** Multiple rules writing different destination tags to the same item will all apply additively. There is no "last writer wins" mode.
 - **No filtering.** Unlike [[Auto-Tagger]], Label Sync has no criteria DSL — it propagates an existing tag verbatim. If you need filtering (e.g., "only sync the kids tag for items also tagged 'family'"), use Auto-Tagger to seed a more specific source tag and sync that.
 
-### Scheduler
+### Triggers
 
-A scheduler runs every 5 minutes and selects rules that are either:
+Label Sync rules fire on four trigger sources, each with different latency characteristics. The fastest trigger that applies wins; the slower ones serve as safety nets if a faster one missed.
 
-- Never run (no `lastRunAt`), or
-- Last run more than 60 minutes ago
+| Trigger | Fires when | Latency |
+|---|---|---|
+| **Auto-tagger chain** | The arr-dashboard auto-tagger writes a tag matched by a Label Sync rule's source service + tag name | Sub-second when the [Connect webhook](Auto-Tagger.md#real-time-webhook-optional) is configured on the Sonarr/Radarr instance; up to ~5 min via the auto-tagger scheduler otherwise |
+| **Library-sync delta detection** | A tag was added or removed on an item externally (Sonarr/Radarr UI, third-party tool, manual edit) and the next library-sync poll detects the diff | 5–15 min (matches your library-sync interval) |
+| **Per-item "Sync labels now" button** | User clicks the button on the library item detail modal | Instant |
+| **Scheduler safety net** | Hourly tick runs all enabled rules end-to-end | ≤1 hour |
 
-For each due rule, the scheduler executes the source → destination flow and persists the result.
+All four triggers funnel through the same executor and apply the same idempotency rules — already-applied labels no-op at the writer layer, so triggering the same rule for the same item multiple times is safe and inexpensive.
+
+> **Currently *arr-source rules only.** The auto-tagger chain and library-sync delta detection only fire for rules where the source service is Sonarr or Radarr. Rules with Plex / Jellyfin / Emby as the source still rely on the per-item button or the hourly scheduler. A future release will extend delta detection to media-server source labels.
+
+> **Plex must already have the item.** A trigger fired for a brand-new item only succeeds if Plex has already scanned the file and matched it by tmdbId. If the trigger fires before Plex catches up, the executor returns "0 matches" silently — the next trigger (or the hourly scheduler) heals the gap once Plex completes its scan.
+
+### Eventual consistency
+
+The four triggers compose so that every realistic tag change converges, even if individual triggers miss:
+
+- **Best case (auto-grab + Connect webhook):** Radarr imports → auto-tagger applies tag → Label Sync fires inline → Plex label visible in seconds
+- **Common case (manual *arr edit):** User tags in Sonarr UI → next library-sync poll detects the diff → Label Sync fires → label visible within ~10 min
+- **Edge case:** Trigger fires before Plex has scanned the new file → 0 matches → scheduler tick within the next hour heals it once Plex item exists
+
+In every path the system converges. No path leaves a state permanently incorrect.
 
 ### Concurrency
 
-Two ticks of the scheduler cannot overlap (a singleton in-flight guard skips the second). Within a tick, rules execute serially.
+The hourly scheduler's two ticks cannot overlap (a singleton in-flight guard skips the second). Event-driven triggers are independent and can run concurrently — the executor is idempotent at the writer layer, so concurrent runs for the same rule + item produce the same final state.
 
 ---
 
@@ -107,7 +125,19 @@ Two ticks of the scheduler cannot overlap (a singleton in-flight guard skips the
 
 ### Run Now
 
-Each rule has a **Run now** button that executes the rule immediately and persists the result (`lastRunAt`, `lastRunStatus`, `lastRunMessage`).
+Each rule has a **Run now** button that executes the rule immediately and persists the result (`lastRunAt`, `lastRunStatus`, `lastRunMessage`). This runs the rule against the *full* source library; use it after creating a new rule to backfill labels for items that already carry the source tag.
+
+### "Sync labels now" — per-item manual trigger
+
+Each Sonarr/Radarr item's detail modal (Library page → click an item) includes a **Sync labels now** button. Clicking it fires every enabled Label Sync rule whose source matches that item's *arr instance, scoped to just that one item.
+
+Use cases:
+
+- You just changed a tag in Sonarr/Radarr's UI and want to verify Plex propagation without waiting for the next library-sync tick
+- You added a new Label Sync rule and want to test it on one specific item before letting it apply library-wide
+- You have a Plex-source rule (no automatic event-driven trigger) and want to push the label now
+
+The button surfaces the result inline ("Synced 1 label", "No matching rules configured", or an error message). Currently movie and series items only — per-episode and music items are deferred to a future release.
 
 ---
 
