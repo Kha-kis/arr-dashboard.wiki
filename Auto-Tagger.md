@@ -80,6 +80,36 @@ The webhook handler:
 4. Evaluates every enabled rule whose scope includes the instance
 5. Merges all matching rule tags into the item
 
+#### One-click auto-install (2.18.2+)
+
+You no longer need to hand-paste the URL and Bearer header into each *arr's Connect settings. Inside Settings → Auto-Tagger → **Real-time webhook**, the **Auto-install** sub-panel discovers your enabled Sonarr/Radarr instances and installs the canonical `arr-dashboard auto-tagger` Connect notification on selected instances in a single click.
+
+**Prerequisites**
+
+1. Click **Rotate secret** in the Real-time webhook panel — the plaintext is only displayed at generation time and is required for the install button to be enabled.
+2. The instances you target must be **enabled** in Settings → Services. Disabled instances are excluded from the discovery list.
+
+**What gets installed**
+
+For each selected instance, the dashboard creates (or updates, on re-run) a Connect notification named `arr-dashboard auto-tagger` with:
+
+- `implementation: Webhook`
+- `url`: the auto-tag webhook URL with the instance ID baked in
+- `headers`: `Authorization: Bearer <your-webhook-secret>`
+- Event flags from the **Events** checkboxes (default: `onDownload` + `onUpgrade`, no `onGrab`)
+
+**Idempotency**
+
+The installer matches by notification name, so re-running it updates the existing entry instead of creating duplicates. Rotating the webhook secret invalidates the old Bearer header — re-run the install on every instance after rotation.
+
+**Per-instance failures**
+
+If an *arr is offline, has a stale API key, or otherwise rejects the create call, that instance reports its error inline (e.g. `401 Invalid API key`) without aborting the rest of the batch. The dashboard's Bearer secret is never sent for failed instances.
+
+**URL resolution**
+
+The installer prefers `SystemSettings.externalUrl` when set (System → Settings → External URL). If unset, it falls back to the request's protocol + hostname as observed by Fastify's `trustProxy`-aware request fields. If your dashboard is behind a reverse proxy, set `externalUrl` explicitly to avoid relying on `X-Forwarded-*` headers.
+
 ### Library Cache Dependency
 
 Scheduled rule evaluation reads from `LibraryCache`. The cache is populated by background sync; rules will not match items until the cache contains them. Webhook-driven evaluation does not depend on the cache — it live-fetches the item directly.
