@@ -97,11 +97,26 @@ The Approval Queue is the primary workspace for managing incoming requests.
 | **Media Status** | Processing, Partially Available, Available |
 
 **Actions available:**
-- **Approve** - Approve the request and send it to Sonarr/Radarr
+- **Approve** - Approve the request and send it to Sonarr/Radarr with the request's default profile
+- **Options** - Open a profile-picker dialog to override the quality profile, root folder, or server before approving (see [Approving with a Custom Quality Profile](#approving-with-a-custom-quality-profile) below)
 - **Decline** - Decline the request with an optional reason
 - **Delete** - Remove the request entirely
 
 Pending request counts are displayed as badges on the tab for quick reference.
+
+#### Approving with a Custom Quality Profile
+
+Added in **v2.18.4**. Click the **Options** button next to a pending request to open a dialog where you can override the request's:
+
+- **Quality profile** (e.g. route a particular requester's content to a different profile)
+- **Root folder** (e.g. send anime to `/data/media/anime` instead of `/data/media/tv`)
+- **Server** (when multiple Radarr/Sonarr servers are configured in Seerr)
+
+The dropdowns are populated from the live Radarr/Sonarr configuration registered in your Seerr/Jellyseerr instance — the same source the original Seerr request UI uses. The current request's selection (or the server's default if the request doesn't have one yet) is pre-selected.
+
+The one-click **Approve** button beside Options is unchanged — overrides are entirely opt-in. When you approve via the Options dialog, the override values are recorded in the audit log alongside the approval.
+
+> **Note:** if Seerr/Jellyseerr has no Radarr/Sonarr servers configured for the request's media type, the dialog shows a "No servers configured" message and the Approve button is disabled. Add a server in Seerr settings to use overrides.
 
 ### All Requests Tab
 
