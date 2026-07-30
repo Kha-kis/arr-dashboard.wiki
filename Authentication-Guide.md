@@ -103,7 +103,13 @@ OIDC (OpenID Connect) allows users to authenticate using external identity provi
 2. Dashboard redirects to OIDC provider for authentication
 3. User authenticates with provider
 4. Provider redirects back to dashboard
-5. Dashboard creates/links account based on provider's user ID
+5. Dashboard signs in the explicitly linked account based on the provider's
+   stable user ID
+
+On a new installation configured with OIDC, the first successful OIDC login
+creates the administrator. If a password administrator already exists, the
+OIDC identity must be linked from that administrator's active session.
+Matching usernames or email addresses are not used to link accounts.
 
 ### Configuring OIDC
 
@@ -123,9 +129,16 @@ OIDC is configured through the **web interface**, not environment variables.
 #### After Initial Setup
 
 1. Log in with your existing account
-2. Go to **Settings → OIDC**
-3. Configure the OIDC provider
-4. Click **Save**
+2. Go to **Settings → Auth**
+3. Select **Configure OIDC** and enter the provider details
+4. Click **Create & Link Account**
+5. Complete the provider login when redirected
+6. Sign out and verify **Sign in with [Provider]** works before removing your
+   password
+
+If an existing provider shows **Not linked**, use **Link Account** to connect
+it to the current administrator. **Test Account** verifies an identity that is
+already linked; it does not create the link.
 
 > **Note:** Only one OIDC provider can be configured at a time.
 
@@ -231,9 +244,17 @@ Use a reverse proxy (nginx, Caddy, Traefik) to handle TLS.
 ### "No OIDC providers configured"
 
 **Solutions:**
-1. Configure OIDC through Settings → OIDC (not environment variables)
+1. Configure OIDC through Settings → Auth (not environment variables)
 2. Restart the container after configuration
 3. Check logs for configuration errors
+
+### OIDC Provider Is Configured but Login Is Rejected
+
+**Solutions:**
+1. Sign in with the existing password administrator
+2. Go to **Settings → Auth**
+3. Under the OIDC provider, click **Link Account**
+4. Complete the provider login, then sign out and test the OIDC login button
 
 ### Passkeys Not Available
 
