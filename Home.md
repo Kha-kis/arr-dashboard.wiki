@@ -20,6 +20,7 @@ Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard
 ### Integrations
 - [[Plex and Tautulli Integration]] - Now playing, analytics, watch history
 - [[Jellyfin and Emby Integration]] - Media server analytics at full Plex parity
+- [[qUI Integration]] - Torrent state, seed health, cross-seed visibility, and audited actions
 - [[Seerr Integration]] - Media request management and approval
 - [[Lidarr and Readarr Support]] - Music and book management
 - [[TRaSH Guides Integration]] - Quality profiles, custom formats, and naming
@@ -63,6 +64,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Queue Cleaner** | Identify and resolve queue issues across instances |
 | **Plex Analytics** | Now playing, watch history, on-deck, leaderboards, and a 14-card Statistics tab — Tautulli is now optional enrichment, not required |
 | **Jellyfin/Emby Analytics** | Full Plex-tab parity — same 14 cards, same leaderboards, sourced from native APIs |
+| **qUI Integration** | Torrent state, seed health, ratios, cross-seed visibility, and audited reversible actions |
 | **Seerr** | View and manage media requests from the dashboard |
 | **Notifications** | Multi-channel alerts (Discord, Telegram, Email, Gotify, Ntfy, Pushover, Slack, Webhooks) |
 | **Multi-Auth** | Password, OIDC, or Passkey authentication |
@@ -83,6 +85,7 @@ Arr Dashboard consolidates your media automation management into a single interf
 | **Tautulli** | Optional enrichment | Adds richer codec, LAN/WAN bandwidth, and platform metadata to captured Plex sessions |
 | **Jellyfin** | Media Server | Library, playback, and native analytics |
 | **Emby** | Media Server | Library, playback, and native analytics (shares Jellyfin backend) |
+| **qUI** | Torrent observability | qBittorrent state, seed health, ratios, and cross-seed visibility |
 | **Seerr** | Requests | Media request management |
 
 ## Version
