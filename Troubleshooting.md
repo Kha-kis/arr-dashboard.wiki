@@ -138,10 +138,7 @@ docker logs arr-dashboard
 
 **Solutions:**
 1. **Account locked?** Wait 15 minutes after 5 failed attempts
-2. **Reset password:** Use the reset script:
-   ```bash
-   docker exec arr-dashboard pnpm run reset-admin-password
-   ```
+2. **Reset password:** Follow the [offline password recovery guide](https://github.com/Kha-kis/arr-dashboard#offline-password-recovery). Stop every API/container using the database, then run the installed `reset-admin-password` command from the same image and service configuration in an interactive one-off container. Do not run recovery through `docker exec` against the live API. After confirmed success, restart the normal service and sign in. If the outcome is unconfirmed, check normal sign-in before deciding whether to retry.
 3. **Check logs** for specific error messages
 
 ### Session Keeps Expiring
@@ -556,7 +553,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.24.1)
+- **Version:** (e.g., 2.25.0)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
