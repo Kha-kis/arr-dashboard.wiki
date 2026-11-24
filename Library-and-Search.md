@@ -110,10 +110,12 @@ For each search result:
 
 | Action | Description |
 |--------|-------------|
-| **Grab** | Send the release to the appropriate *arr instance for download |
+| **Grab** | Submit the selected result to its source Prowlarr instance for download |
 | **Download** | Download the NZB or torrent file directly |
 
-When grabbing, you select which instance should receive the release. The grab action respects the instance's configured download client and quality profile.
+Prowlarr hands the release to a compatible download client configured in Prowlarr. An acknowledged Grab confirms that Prowlarr accepted the submission. Check your download client for progress.
+
+Sonarr, Radarr, and Lidarr manage downloads and imports through their own workflows. A native handoff from Manual Search to one of those applications to manage the download, import, or rename would be a separate feature.
 
 ---
 
