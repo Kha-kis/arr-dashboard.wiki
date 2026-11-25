@@ -424,7 +424,7 @@ docker logs arr-dashboard
 
 ### Docker SQLite startup after a restart or upgrade
 
-v2.25.0 can refuse startup after a writable-layer remount or interrupted initial enrollment. The upcoming v2.25.1 release requires an explicit persistent directory mount. Pause automatic updates and pin the current image if you follow a floating tag such as `latest`, `2`, or `2.25`.
+v2.25.0 can refuse startup after a writable-layer remount or interrupted initial enrollment. v2.25.1 requires an explicit persistent directory mount. Pause automatic updates and pin the current image if you follow a floating tag such as `latest`, `2`, or `2.25`.
 
 Keep the original container, database, configuration, secrets, and coordination files. A verified encrypted backup can be restored into a separately initialized persistent installation. If the original cannot start and you have no applicable backup, preserve it for recovery review. Avoid deleting coordination files or copying a bound database to a new mount as a repair. NAS-specific startup reports remain under investigation.
 
@@ -560,7 +560,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.25.0)
+- **Version:** (e.g., 2.25.1)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
