@@ -432,11 +432,11 @@ Keep the original container, database, configuration, secrets, and coordination 
 
 ### Native inventory staging growth
 
-Upcoming v2.25.2 retires conclusively abandoned staging in bounded batches and backs off repeated inventory changes. Removed staging pages become reusable inside SQLite. The database file may stay the same size. If you are still affected on v2.25.1, disabling the affected Plex connection pauses new inventory work and other features that use that connection.
+v2.25.2 retires conclusively abandoned staging in bounded batches and backs off repeated inventory changes. Removed staging pages become reusable inside SQLite. The database file may stay the same size. If you are still affected on v2.25.1, disabling the affected Plex connection pauses new inventory work and other features that use that connection.
 
 ### Docker listens on a different port
 
-Upcoming v2.25.2 makes explicit `PORT`, `API_PORT`, and `HOST` take precedence over saved listener settings. If no override is set, saved settings still apply. Check the Web, API, and listener source in the startup log after a full container restart.
+v2.25.2 makes explicit `PORT`, `API_PORT`, and `HOST` take precedence over saved listener settings. If no override is set, saved settings still apply. Check the Web, API, and listener source in the startup log after a full container restart.
 
 ### "Database Locked"
 
@@ -568,7 +568,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.25.1)
+- **Version:** (e.g., 2.25.2)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen

@@ -92,9 +92,9 @@ Arr Dashboard consolidates your media automation management into a single interf
 
 ## Version
 
-**Current stable:** [2.25.1](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.1)
+**Current stable:** [2.25.2](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.2)
 
-**Upcoming v2.25.2** focuses on abandoned native inventory staging, retry pacing, and Docker listener precedence. Stable v2.25.1 remains the published version.
+**v2.25.2** reclaims abandoned Plex and Jellyfin inventory staging, spaces out retries, and corrects Docker listener precedence and IPv6 transport.
 
 See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
