@@ -2,6 +2,11 @@
 
 Complete guide for deploying Arr Dashboard on Unraid.
 
+> [!IMPORTANT]
+> Docker SQLite requires a persistent, writable directory on eligible local ext4, XFS, Btrfs, or ZFS storage. The Unraid FUSE user-share layer at `/mnt/user/...` is outside that contract even when its pool is local. For a fresh installation, verify a direct local pool directory or a Docker-managed named volume before first boot. `/mnt/cache/appdata/arr-dashboard` is an example when the pool is named `cache`.
+>
+> A reporter confirmed that the same v2.25.1 image refused the user share and started on the direct pool path in their environment. Preserve existing bound databases, containers, secrets, coordination files and backups. Changing the host source of a bound database requires a verified continuity or recovery procedure. [Reporter evidence](https://github.com/Kha-kis/arr-dashboard/issues/913#issuecomment-7165409411) · [SQLite storage and recovery guide](https://github.com/Kha-kis/arr-dashboard/blob/main/docs/SQLITE-STORAGE.md)
+
 ## Installation Methods
 
 ### Method 1: Community Applications (Recommended)
@@ -11,7 +16,7 @@ Arr Dashboard is available in Unraid Community Applications:
 1. Open **Apps** tab in Unraid
 2. Search for **"Arr Dashboard"**
 3. Click **Install**
-4. Configure settings (PUID/PGID are pre-set to Unraid defaults)
+4. Confirm the template's `/config` source meets the SQLite storage requirements above. Set PUID/PGID to match the data directory owner.
 5. Click **Apply**
 
 ### Method 2: Docker Run
@@ -24,7 +29,7 @@ Arr Dashboard is available in Unraid Community Applications:
    - **Network Type:** `Bridge`
    - **WebUI:** `http://[IP]:[PORT:3000]`
    - **Port:** `3000` → `3000` (TCP)
-   - **Path:** `/config` → `/mnt/user/appdata/arr-dashboard`
+   - **Path:** `/config` → `/mnt/cache/appdata/arr-dashboard` (example for a fresh install on an eligible pool named `cache`)
    - **Variable:** `PUID` → `99`
    - **Variable:** `PGID` → `100`
 4. Click **Apply**
@@ -45,7 +50,7 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - /mnt/user/appdata/arr-dashboard:/config
+      - /mnt/cache/appdata/arr-dashboard:/config # Fresh install example for a pool named cache
     restart: unless-stopped
 ```
 
@@ -169,14 +174,14 @@ If port 3000 is already in use:
 1. Optionally set `BACKUP_PASSWORD` environment variable
 2. Go to **Settings → Backup**
 3. Configure automated backups or create manual backups
-4. Backups stored in `/mnt/user/appdata/arr-dashboard/backups/`
+4. Download and verify the encrypted backup. The in-container directory is `/config/backups/` on the verified persistent mount.
 
 See [[Backup and Restore]] for details.
 
 ### Manual File Backup
 
 1. Stop the container
-2. Copy `/mnt/user/appdata/arr-dashboard/` to your backup location
+2. Preserve the existing verified configuration directory and its sidecars as a filesystem backup. Keep the original mount and binding. Use a verified encrypted application backup and the supported Restore procedure for a separately enrolled destination.
 3. Restart the container
 
 ---
@@ -190,14 +195,9 @@ See [[Backup and Restore]] for details.
 3. Click **Check for Updates** or **Force Update**
 4. Click **Apply**
 
-### Via Command Line
+### Before replacing the container
 
-```bash
-docker pull khak1s/arr-dashboard:latest
-docker stop arr-dashboard
-docker rm arr-dashboard
-# Recreate with same settings
-```
+Verify the current persistent mount and an applicable encrypted backup. Preserve the original configuration and secrets. Keep container replacement paused if the source mount is unsupported or storage identity is uncertain. For a routine upgrade, stop the old writer and reuse the same verified permanent mount. Follow the [SQLite storage and recovery guide](https://github.com/Kha-kis/arr-dashboard/blob/main/docs/SQLITE-STORAGE.md) if the mount needs to change.
 
 ---
 
@@ -258,6 +258,7 @@ Common issues:
 - Port 3000 already in use
 - Volume permission issues
 - Database migration errors
+- `sqlite-mount-required` during `database-file` on an Unraid FUSE user share. See the storage guidance above.
 
 ### Permission Issues
 
@@ -268,7 +269,7 @@ Ensure PUID/PGID match the owner of your appdata directory:
 
 ## Security Hardening
 
-For additional security:
+For additional security on a fresh install, adjust the example path to the verified local pool directory:
 
 ```bash
 docker run -d \
@@ -276,7 +277,7 @@ docker run -d \
   --security-opt=no-new-privileges:true \
   --cap-drop=ALL \
   -p 3000:3000 \
-  -v /mnt/user/appdata/arr-dashboard:/config \
+  -v /mnt/cache/appdata/arr-dashboard:/config \
   -e PUID=99 \
   -e PGID=100 \
   khak1s/arr-dashboard:latest

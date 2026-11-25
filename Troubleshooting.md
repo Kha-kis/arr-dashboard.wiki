@@ -424,11 +424,19 @@ docker logs arr-dashboard
 
 ### Docker SQLite startup after a restart or upgrade
 
-v2.25.0 can refuse startup after a writable-layer remount or interrupted initial enrollment. v2.25.1 requires an explicit persistent directory mount. Pause automatic updates and pin the current image if you follow a floating tag such as `latest`, `2`, or `2.25`.
+v2.25.0 can refuse startup after a writable-layer remount or interrupted initial enrollment. v2.25.1 and later require an explicit persistent directory mount. Pause automatic updates and pin the current image if you follow a floating tag such as `latest`, `2`, or `2.25`.
 
-Keep the original container, database, configuration, secrets, and coordination files. A verified encrypted backup can be restored into a separately initialized persistent installation. If the original cannot start and you have no applicable backup, preserve it for recovery review. Avoid deleting coordination files or copying a bound database to a new mount as a repair. NAS-specific startup reports remain under investigation.
+Keep the original container, database, configuration, secrets, and coordination files. A verified encrypted backup can be restored into a separately initialized persistent installation. If the original cannot start and you have no applicable backup, preserve it for recovery review. Avoid deleting coordination files or copying a bound database to a new mount as a repair. The Unraid FUSE user-share layer is outside the supported Docker SQLite storage set. On v2.25.1, a reported `database-file` failure with `sqlite-mount-required` disappeared using the same image on the reporter's direct pool path. Other NAS startup reports remain separate. [Unraid storage guidance](Unraid-Deployment) · [Reporter evidence](https://github.com/Kha-kis/arr-dashboard/issues/913#issuecomment-7165409411)
 
 [Read the startup advisory](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.0#sqlite-startup-advisory) · [Docker SQLite storage and migration guide](https://github.com/Kha-kis/arr-dashboard/blob/main/docs/SQLITE-STORAGE.md)
+
+### Native inventory staging growth
+
+Upcoming v2.25.2 retires conclusively abandoned staging in bounded batches and backs off repeated inventory changes. Removed staging pages become reusable inside SQLite. The database file may stay the same size. If you are still affected on v2.25.1, disabling the affected Plex connection pauses new inventory work and other features that use that connection.
+
+### Docker listens on a different port
+
+Upcoming v2.25.2 makes explicit `PORT`, `API_PORT`, and `HOST` take precedence over saved listener settings. If no override is set, saved settings still apply. Check the Web, API, and listener source in the startup log after a full container restart.
 
 ### "Database Locked"
 

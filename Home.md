@@ -2,7 +2,7 @@
 
 Welcome to the Arr Dashboard documentation! Arr Dashboard is a unified dashboard for managing multiple **Sonarr**, **Radarr**, **Prowlarr**, **Lidarr**, **Readarr**, **Plex**, **Tautulli**, **Jellyfin**, **Emby**, and **Seerr** instances.
 
-> **Before upgrading Docker SQLite to v2.25.1**, pause automatic container updates and check your database mount. A persistent directory mount is required. Keep the original container and verify a backup if you currently use the writable layer. [Read the startup advisory](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.0#sqlite-startup-advisory).
+> **Before upgrading Docker SQLite to v2.25.1 or later**, pause automatic container updates and check your database mount. A persistent directory mount is required. Keep the original container and verify a backup if you currently use the writable layer. [Read the startup advisory](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.0#sqlite-startup-advisory).
 
 ## Quick Links
 
@@ -93,6 +93,8 @@ Arr Dashboard consolidates your media automation management into a single interf
 ## Version
 
 **Current stable:** [2.25.1](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.1)
+
+**Upcoming v2.25.2** focuses on abandoned native inventory staging, retry pacing, and Docker listener precedence. Stable v2.25.1 remains the published version.
 
 See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
