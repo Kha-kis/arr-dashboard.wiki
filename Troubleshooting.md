@@ -422,6 +422,14 @@ docker logs arr-dashboard
 
 ## Database Issues
 
+### Docker SQLite startup after a restart or upgrade
+
+v2.25.0 can refuse startup after a writable-layer remount or interrupted initial enrollment. The upcoming v2.25.1 release requires an explicit persistent directory mount. Pause automatic updates and pin the current image if you follow a floating tag such as `latest`, `2`, or `2.25`.
+
+Keep the original container, database, configuration, secrets, and coordination files. A verified encrypted backup can be restored into a separately initialized persistent installation. If the original cannot start and you have no applicable backup, preserve it for recovery review. Avoid deleting coordination files or copying a bound database to a new mount as a repair. NAS-specific startup reports remain under investigation.
+
+[Read the startup advisory](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.0#sqlite-startup-advisory) · [Docker SQLite storage and migration guide](https://github.com/Kha-kis/arr-dashboard/blob/main/docs/SQLITE-STORAGE.md)
+
 ### "Database Locked"
 
 **Cause:** Multiple processes accessing SQLite
@@ -433,11 +441,10 @@ docker logs arr-dashboard
 
 ### "Database Migration Failed"
 
-**Solutions:**
-1. Pull latest image
-2. Check disk space
-3. Backup and restore if needed
-4. Check logs for specific migration errors
+1. Preserve the original container and appdata. Verify your backup before changing images.
+2. Check disk space and, for Docker SQLite, verify the database's persistent directory mount.
+3. Save the first named startup phase and safe error code from the logs.
+4. If rollback is necessary, use the previous image with a compatible pre-upgrade backup.
 
 ### Switching to PostgreSQL
 
@@ -553,7 +560,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.25.1)
+- **Version:** (e.g., 2.25.0)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
