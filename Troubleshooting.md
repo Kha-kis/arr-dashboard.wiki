@@ -434,9 +434,9 @@ Keep the original container, database, configuration, secrets, and coordination 
 
 v2.25.2 retires conclusively abandoned staging in bounded batches and backs off repeated inventory changes. Removed staging pages become reusable inside SQLite. The database file may stay the same size. If you are still affected on v2.25.1, disabling the affected Plex connection pauses new inventory work and other features that use that connection.
 
-### Diagnostics in the upcoming maintenance release
+### Diagnostics in v2.25.3
 
-The upcoming v2.25.3 adds safe classifications for SQLite admission and storage-binding errors and Jellyfin guarded finalizer refusals. A storage mismatch classification does not establish continuity. Preserve the existing mount and backups. For Plex, a fresh partial cache can display positive observations while cleanup still requires complete watch coverage.
+v2.25.3 adds safe classifications for SQLite admission and storage-binding errors and Jellyfin guarded finalizer refusals. A storage mismatch classification does not establish continuity. Preserve the existing mount and backups. For Plex, a fresh partial cache can display positive observations while cleanup still requires complete watch coverage.
 
 ### Docker listens on a different port
 
@@ -572,7 +572,7 @@ docker logs --tail 100 arr-dashboard
 
 Open an issue on GitHub with:
 
-- **Version:** (e.g., 2.25.2)
+- **Version:** (e.g., 2.25.3)
 - **Deployment:** Docker/Unraid/etc.
 - **Description:** What happened
 - **Expected:** What should happen
