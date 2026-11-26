@@ -96,6 +96,8 @@ Arr Dashboard consolidates your media automation management into a single interf
 
 **v2.25.2** reclaims abandoned Plex and Jellyfin inventory staging, spaces out retries, and corrects Docker listener precedence and IPv6 transport.
 
+**Upcoming v2.25.3:** Reduces unnecessary SQLite writer contention during protected retention and improves Radarr artwork, new-device notifications, and Plex freshness alerts. See the [release notes in preparation](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md#2253--sqlite-availability-and-provider-maintenance).
+
 See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
 ## Support
