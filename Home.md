@@ -92,11 +92,13 @@ Arr Dashboard consolidates your media automation management into a single interf
 
 ## Version
 
-**Current stable:** [2.25.3](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.3)
+**Current stable:** [2.25.4](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.4)
 
 **v2.25.2** reclaims abandoned Plex and Jellyfin inventory staging, spaces out retries, and corrects Docker listener precedence and IPv6 transport.
 
 **v2.25.3** Reduces unnecessary SQLite writer contention during protected retention and improves Radarr artwork, new-device notifications, and Plex freshness alerts. See the [release notes](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.3).
+
+**v2.25.4** Resumes supported Sonarr Missing season searches and improves Queue Cleaner safety, SQLite storage continuity, PostgreSQL startup, and sign-in and credential settings. See the [release notes](https://github.com/Kha-kis/arr-dashboard/releases/tag/v2.25.4).
 
 See the [Changelog](https://github.com/Kha-kis/arr-dashboard/blob/main/CHANGELOG.md) for version history.
 
